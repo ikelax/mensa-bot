@@ -5,11 +5,15 @@ grammY, hosted on Cloudflare Workers. User-facing setup and usage live in [READM
 bot behaviour in [SPEC.md](SPEC.md) (the source of truth for what the bot does); design decisions
 in [docs/adr/](docs/adr/).
 
-## Status
+## Unclear requirements
 
-The bot is being rewritten. `src/`, `tests/`, `fixtures/` and the README still belong to the old
-JavaScript bot on Deno Deploy. Build the new bot after SPEC.md and this file; don't extend the old
-code.
+If SPEC.md, an ADR or a task is unclear or doesn't cover a case, ask before implementing
+anything. Don't decide it yourself and don't invent special cases.
+
+## Claims
+
+Check claims, e.g. about a library, an API or a platform, against a source before relying on
+them. When you tell the user about one, name the source and quote it.
 
 ## Stack
 
@@ -21,6 +25,8 @@ code.
 - [grammY](https://grammy.dev) for the Telegram Bot API; webhooks via
   `webhookCallback(bot, "cloudflare-mod", { secretToken })` (no web framework)
 - The Mensaar API is called with the global `fetch` (no HTTP client library)
+- Mensaar's responses are validated with [zod](https://zod.dev), dates and times are handled with
+  [date-fns](https://date-fns.org) and `@date-fns/tz` ([ADR 0008](docs/adr/0008-zod-and-date-fns.md))
 - Vitest for unit and integration tests
 - ESLint (typescript-eslint) for linting, Prettier for formatting
 
@@ -82,6 +88,8 @@ The bot is small; keep the code small too.
   `now` or `today` parameters only for tests. Test through real seams instead (see
   [Testing](#testing)).
 - Don't add tooling or dependencies for what a few lines of code or tests can do.
+- Don't reinvent the wheel either: if there is a simply better way, such as an established
+  library, propose it.
 
 ## grammY on Cloudflare Workers
 

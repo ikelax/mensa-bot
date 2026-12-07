@@ -68,6 +68,9 @@ Mensagarten ist geschlossen                   ← bold
   lunch and one for dinner in the API. So they show no counter headings; instead, their meals are
   grouped under `Mittagessen` and `Abendessen`, and a group without meals is left out. A counter
   whose opening hours start before 15:00 counts as `Mittagessen`, otherwise as `Abendessen`.
+- Mensaar should always send opening hours. If it sends none for a counter, the counter counts as
+  open from 11:30 to 18:00, and ` (ohne Öffnungszeiten)` is appended to its heading
+  (the counter heading, or `Mittagessen` or `Abendessen`).
 - The counter with the ID `info` is left out.
 - The price is the student price (`prices.s`), or `???` if it is missing.
 - Meals named `Salatbuffet` are shown without components.
@@ -76,17 +79,14 @@ Mensagarten ist geschlossen                   ← bold
 ### Formatting
 
 - Meal plan messages are sent as rich messages (`sendRichMessage`) with real headings.
-- To be verified first: whether rich messages work in inline query results and whether grammY
-  supports them (otherwise the API is called directly). If rich messages don't work, meal plan
-  messages use classic formatting: headings become bold, underlined text, and canteen names are
-  in capitals.
+- Inline query results send them as rich messages too.
 
 ## Private chat
 
 ### Keyboard
 
-Every reply in the private chat carries a persistent reply keyboard with the buttons `Heute` and
-`Menü` in one row.
+The private chat has a persistent reply keyboard with the buttons `Heute` and `Menü` in one row.
+Every reply carries it, except the menu message, which carries the inline keyboard with the days.
 
 ### Heute
 

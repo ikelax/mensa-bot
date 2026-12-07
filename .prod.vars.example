@@ -1,0 +1,12 @@
+# Production bot. Copy to .prod.vars. `npm run deploy` uploads all values as Worker secrets,
+# `npm run setup:prod` uses them to set the webhook.
+# See "Bots" and "Deployment" in README.md.
+
+# Token of the production bot from @BotFather. Required.
+BOT_TOKEN=123456789:replace-me
+
+# Secret Telegram sends with every update (1-256 characters: A-Z a-z 0-9 _ -). Required.
+WEBHOOK_SECRET=replace-me-with-a-long-random-string
+
+# Public https URL of the deployed Worker; printed by `npm run deploy`. Only used by setup.
+WEBHOOK_URL=https://mensa-bot.your-subdomain.workers.dev

@@ -1,67 +1,123 @@
-# Telegram Bot for the meal plan in the canteen of Saarland University
+# mensa-bot
 
-The bot fetches the meal plan from [Mensaar for the UdS](https://mensaar.de/#/menu/sb)
-and provides inline queries and commands for listing and showing the available meals.
+Telegram bot for the meal plans of the canteens at Saarland University: Mensa/Mensacafe, Cafe
+Barista and Mensagarten, taken from [Mensaar](https://mensaar.de). Write it a message and it
+replies with the current meal plans; with **Menü** you choose a day, and with `/register` you get
+the meal plans every weekday at 8:00. In any chat, type the bot's username to share a day's meal
+plans. Full behaviour: [SPEC.md](SPEC.md).
 
-## Usage
+Runs on [Cloudflare Workers](https://developers.cloudflare.com/workers/) and receives updates
+via a webhook. Built with TypeScript and [grammY](https://grammy.dev).
 
-If you host your own bot, you have to replace `mensa_sbot` with the name of your bot.
+## Requirements
 
-### Inline Queries
+- Node.js 26 and npm
+- A Cloudflare account (the free plan is enough)
+- A bot from [@BotFather](https://t.me/BotFather); for local testing a second one, see [Bots](#bots)
 
-By typing `@mensa_sbot`, you will see the days in the meal plan. If you
-select a day, the bot replies with the meals for this day.
+## Bots
 
-### Commands
+The Worker needs a **production bot**. For [local testing](#local-testing), create a second
+**test bot**. A webhook is set per bot, so testing never affects the production bot.
 
-When the bot receives one of the commands `/days`, `/d`, `/m`,
-`/mealplans`, `/meals` or `/menus`, it sends a list of inline buttons
-for all days in the meal plan. It sends you the meals for the
-respective day when you click on one of the buttons.
+To create a bot, open [@BotFather](https://t.me/BotFather) in Telegram, send `/newbot`, choose a
+name and a username (it must end in `bot`) and copy the token. More in the
+[Telegram docs](https://core.telegram.org/bots/features#creating-a-new-bot).
 
-The bot sends the meals for tomorrow for the commands `/t` and `/tomorrow`.
+Enable inline mode for each bot: send `/setinline` to @BotFather, choose the bot and enter a
+placeholder (e.g. `Tag wählen`). The Bot API can't do this.
 
-### Messages
+Generate a webhook secret for each bot with
 
-The bot replies with the meals for today if you send a message to it
-directly.
+```sh
+openssl rand -hex 32
+```
 
-## Hosting
+## Configuration
 
-Follow the [guide in grammY documentation](https://grammy.dev/hosting/deno-deploy)
-for Deno Deploy. It is free.
+| Variable         | Where                                      | Purpose                                                                  |
+| ---------------- | ------------------------------------------ | ------------------------------------------------------------------------ |
+| `BOT_TOKEN`      | `.prod.vars`, `.dev.vars`                  | Bot token from @BotFather                                                |
+| `WEBHOOK_SECRET` | `.prod.vars`, `.dev.vars`                  | Secret Telegram sends with every update (1-256 chars: `A-Z a-z 0-9 _ -`) |
+| `WEBHOOK_URL`    | `.prod.vars`, `.dev.vars` (only for setup) | URL Telegram sends updates to                                            |
 
-In the settings of your project, you have to [define the environment variable](https://docs.deno.com/deploy/manual/environment-variables/) `TELEGRAM_BOT_PROD_TOKEN` to provide the Telegram Bot API token to the bot.
+- `.prod.vars`: the production bot. The Worker URL as `WEBHOOK_URL`. Copy from
+  `.prod.vars.example`.
+- `.dev.vars`: the test bot, for `npm run dev`. The tunnel URL as `WEBHOOK_URL`. Copy from
+  `.dev.vars.example`.
 
-You have to enable the inline mode for the bot. How to do this is described [in the grammY documentation](https://grammy.dev/plugins/inline-query#enabling-inline-mode).
+Both files are gitignored.
 
-If you need help, feel free to reach out, for example by opening an issue.
+The registered chats are stored in the KV namespace bound as `CHATS` (`wrangler.jsonc`). Wrangler
+creates it on the first deployment; locally, `npm run dev` simulates it.
 
-## Contributing
+## Deployment
 
-Feel free to open an issue if you have ideas for the bot. Before you make
-a PR introducing new features, I would appreciate it if we could discuss
-your ideas in an issue.
+Fill in `.prod.vars` with the production bot's token and webhook secret; `WEBHOOK_URL` can stay
+a placeholder for the first deployment. Then:
 
-## Future work
+```sh
+npm install
+npx wrangler login
+npm run deploy
+```
 
-Currently, I do not have new features for the bot in mind. If the
-project grows more, it could make sense to
+`npm run deploy` uploads the values from `.prod.vars` as Worker secrets and prints the Worker's
+URL. Put it into `WEBHOOK_URL` in `.prod.vars`, then run once:
 
-- add type checking and maybe migrate to TypeScript
-- replace the linter from Deno with ESLint
-  - my gut feeling is that the results from ESLint are better
-  - maybe with
-    - [typescript-eslint](https://typescript-eslint.io/)
-    - [eslint-plugin-prettier](https://github.com/prettier/eslint-plugin-prettier)
-    - [eslint-plugin-jsdoc](https://www.npmjs.com/package/eslint-plugin-jsdoc)
-    - [eslint-plugin-vitest](https://www.npmjs.com/package/eslint-plugin-vitest)
-- replace the usages of the Deno runtime in `dev.js` and `main.js` with
-  [dotenv](https://www.npmjs.com/package/dotenv) and for example [express](https://expressjs.com/)
-- add more unit tests and maybe property based tests
-- use a spell-checker like [typos](https://github.com/crate-ci/typos)
+```sh
+npm run setup:prod
+```
 
-## Why JavaScript?
+This sets the webhook, the command menu and the bot's descriptions. Run it again only when one
+of them changes (e.g. a new `WEBHOOK_SECRET` or a changed description).
 
-I wanted to try out plain JavaScript because I have only worked in
-TypeScript projects so far.
+The daily meal plans are sent by Cron Triggers (`triggers` in `wrangler.jsonc`), which
+`npm run deploy` sets up as well.
+
+## Development
+
+| Task                   | Command                                   |
+| ---------------------- | ----------------------------------------- |
+| Run locally            | `npm run dev`                             |
+| Type check             | `npm run typecheck`                       |
+| Regenerate `Env` types | `npm run types`                           |
+| Lint (fix)             | `npm run lint` (`npm run lint:fix`)       |
+| Format (check)         | `npm run format` (`npm run format:check`) |
+| Tests (with coverage)  | `npm test` (`npm run test:coverage`)      |
+
+`npm run dev` serves the Worker locally with the values from `.dev.vars`. To try it with
+Telegram, see [Local testing](#local-testing); tests need neither Telegram nor Mensaar. They use
+Mensaar responses recorded in `tests/fixtures/`.
+
+Run `npm run types` after changing `wrangler.jsonc`; it regenerates `worker-configuration.d.ts`.
+
+Design decisions are in [docs/adr/](docs/adr/).
+
+## Local testing
+
+Telegram needs a public https URL to send updates to. A
+[quick tunnel](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/) with
+`cloudflared` ([downloads](https://developers.cloudflare.com/tunnel/downloads/)) provides one
+without an account.
+
+1. Start the Worker locally (it listens on `http://localhost:8787`):
+
+   ```sh
+   npm run dev
+   ```
+
+2. In a second terminal, start the tunnel. It prints a temporary
+   `https://….trycloudflare.com` URL:
+
+   ```sh
+   cloudflared tunnel --url http://localhost:8787
+   ```
+
+3. Put that URL into `WEBHOOK_URL` in `.dev.vars` and run `npm run setup`. The quick tunnel's URL
+   changes on every start, so repeat this step each time.
+4. Write to the test bot in Telegram. Changes to the code are reloaded by `npm run dev`.
+
+## License
+
+[MIT](LICENSE)

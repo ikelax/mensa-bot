@@ -34,5 +34,4 @@ to maintain.
 - No long polling; testing against Telegram needs a deployed Worker or a public tunnel.
 - The setup script must be run again whenever the webhook secret, URL, commands or descriptions
   change.
-- The Deno Deploy project and the Deno files (`deno.json`, `src/dev.js`, `src/main.js`) are no
-  longer needed.
+- The Deno Deploy project can be shut down.

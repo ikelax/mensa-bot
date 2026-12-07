@@ -1,0 +1,13 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "mensa-bot",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  // Keeps console output (e.g. errors from the bot's error boundary) in Workers Logs.
+  "observability": { "enabled": true },
+  "secrets": { "required": ["BOT_TOKEN", "WEBHOOK_SECRET"] },
+  // Registered chats, one key per chat ID (ADR 0003). Wrangler creates the namespace on the first deploy.
+  "kv_namespaces": [{ "binding": "CHATS" }],
+  // 08:00 in Europe/Berlin is 07:00 UTC in winter and 06:00 UTC in summer (ADR 0003).
+  "triggers": { "crons": ["0 6,7 * * MON-FRI"] },
+}

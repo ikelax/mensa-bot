@@ -1,0 +1,11 @@
+# Test bot. Copy to .dev.vars for local development (`npm run dev`) and `npm run setup`.
+# See "Bots" and "Local testing" in README.md.
+
+# Token of the test bot from @BotFather. Required.
+BOT_TOKEN=123456789:replace-me
+
+# Secret Telegram sends with every update (1-256 characters: A-Z a-z 0-9 _ -). Required.
+WEBHOOK_SECRET=replace-me-with-a-long-random-string
+
+# Public https URL of the local Worker, i.e. the tunnel URL. Only used by `npm run setup`.
+WEBHOOK_URL=https://replace-me.trycloudflare.com
