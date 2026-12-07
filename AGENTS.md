@@ -74,16 +74,9 @@ code.
 
 The bot is small; keep the code small too.
 
-- Few modules with clear jobs:
-
-  - `src/mealplans.ts`: fetching the Mensaar API, available and current days, the meal plan
-    message
-  - `src/bot.ts`: grammY handlers, keyboards, texts, `/register` and `/unregister`
-  - `src/daily.ts`: sending the daily meal plans
-  - `src/index.ts`: Worker entry: `fetch` handler (webhook) and `scheduled` handler (cron)
-  - `scripts/setup.ts`: sets webhook, commands and descriptions
-
-  Don't split a module or add an abstraction until there is a real second use.
+- Few modules with clear jobs. Fixed are `src/index.ts` (Worker entry: `fetch` handler for the
+  webhook, `scheduled` handler for the cron) and `scripts/setup.ts` (sets webhook, commands and
+  descriptions). Don't split a module or add an abstraction until there is a real second use.
 
 - No interfaces, ports or dependency-injection parameters just to make code testable, and no
   `now` or `today` parameters only for tests. Test through real seams instead (see
@@ -144,6 +137,9 @@ The bot is small; keep the code small too.
 - Architecture, dependency and tooling decisions are recorded as ADRs in
   `docs/adr/NNNN-short-title.md` (sections: Context, Decision, Consequences).
   Accepted ADRs are never edited; supersede them with a new one.
+- An ADR counts as accepted once it is merged into `main`. Before that, it is only a proposal:
+  not binding, and to be read with caution.
+- Follow accepted ADRs. To change a decision, propose a new ADR.
 
 ## Boundaries
 
