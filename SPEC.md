@@ -147,9 +147,9 @@ Any other message (text, sticker, an unknown command, …): the same as [`Heute`
 ## Errors
 
 - If the Mensaar API can't be reached (the request fails or times out, or the response is not a
-  valid meal plan), the bot sends `Mensaar ist zurzeit nicht erreichbar. Versuch es später noch einmal.`
-  instead of the meal plan message. In an inline query, this text is the only result. For the
-  daily meal plans, the error is logged and nothing is sent.
+  valid meal plan), the error is always logged. In addition, the bot sends
+  `Mensaar ist zurzeit nicht erreichbar. Versuch es später noch einmal.` instead of the meal plan
+  message; in an inline query, this text is the only result, and choosing it sends this text. For the daily meal plans, nothing is sent.
 - If handling an update fails for another reason, the error is logged and the bot does not reply.
   The update is not retried.
 
@@ -158,10 +158,12 @@ Any other message (text, sticker, an unknown command, …): the same as [`Heute`
 ### `/start`
 
 ```
-Hallo! Schick mir eine beliebige Nachricht und ich schicke dir die aktuellen Speisepläne.
+Hallo! Schick mir eine beliebige Nachricht und ich schicke dir die aktuellen Speisepläne von Mensaar.
 
 Mit den Buttons unten bekommst du die aktuellen Speisepläne oder wählst im Menü einen Tag. /help zeigt mehr.
 ```
+
+`Mensaar` is a link to https://mensaar.de.
 
 ### `/help`
 
@@ -170,8 +172,10 @@ So benutzt du mich:
 • Heute oder eine beliebige Nachricht: Ich schicke dir die aktuellen Speisepläne.
 • Menü: Du wählst einen Tag.
 • /register: Ich schicke dir an Wochentagen um 8 Uhr die Speisepläne. /unregister beendet das.
-• In jedem Chat: Tipp @mensa_sbot und wähle einen Tag.
+• In jedem Chat: Tipp @[Name des Bots] und wähle einen Tag.
 ```
+
+`[Name des Bots]` is the bot's username, which the bot gets from `getMe`.
 
 ### `/register` and `/unregister`
 
@@ -192,7 +196,7 @@ So benutzt du mich:
 - The bot runs on Cloudflare Workers and receives updates via a webhook.
 - Requests without the correct secret token (`X-Telegram-Bot-Api-Secret-Token`) are rejected
   with `401`.
-- Registered chats are stored in Workers KV, one key per chat ID.
+- Registered chats are stored in Workers KV, one key per chat ID with an empty value.
 - Cron Triggers run at 06:00 and 07:00 UTC from Monday to Friday. A run only sends the daily meal
   plans if it is 08:00 in Europe/Berlin, so exactly one run sends, in winter and in summer time.
 - After deploying, a setup script runs once and sets:

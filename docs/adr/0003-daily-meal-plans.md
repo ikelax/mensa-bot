@@ -9,7 +9,7 @@ offers KV (key-value) and D1 (SQL) for storage. Cron Triggers run in UTC, but 08
 
 ## Decision
 
-- Registered chats are stored in Workers KV, one key per chat ID. D1 would need a schema and
+- Registered chats are stored in Workers KV, one key per chat ID with an empty value. D1 would need a schema and
   migrations for what is only a set of IDs.
 - Cron Triggers run at 06:00 and 07:00 UTC from Monday to Friday (`0 6,7 * * MON-FRI`). The
   `scheduled` handler only sends if it is 08:00 in Europe/Berlin, so exactly one run sends, in
