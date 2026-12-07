@@ -8,6 +8,7 @@ export {
   getMealplanOnDate,
   getMealplanTitle,
   sortMealplans,
+  attachLinkToMealplan,
 };
 
 const linkToMealplan = "[Speiseplan](https://mensaar.de/#/menu/sb)";
@@ -23,26 +24,30 @@ async function fetchMealplans() {
 }
 
 /**
- * Finds the meal plan on a specific date and returns it formatted in Markdown.
- * If it does not find a meal plan on the date, it returns the `defaultMessage`
- * with a link to the meal plan.
+ * @param {string} message a message to the user
+ * @returns the message attached with a link to the meal plan
+ */
+function attachLinkToMealplan(message) {
+  return message + "\n\n" + linkToMealplan;
+}
+
+/**
+ * Finds the meal plan on a specific date and returns it
+ * formatted in Markdown.
  *
  * @param {*} mealplans an object with meal plans
- * @param {string | number} timestamp the timestamp of the date
- * @param {string} defaultMessage the default message in case no meal plan is found
- * @param {number | string} today the date of today, only required for tests
- * @returns {string} the meal plan for the date or the default message if no meal plan is found
+ * @param {string | number} timestamp the timestamp of the
+ * date
+ * @param {number | string} today the date of today, only
+ * required for tests
+ * @returns {string} the formatted meal plan for the date or
+ * undefined if no meal plan was found
  */
-function getMealplanOnDate(
-  mealplans,
-  timestamp,
-  defaultMessage,
-  today = Date.now(),
-) {
+function getMealplanOnDate(mealplans, timestamp, today = Date.now()) {
   const mealplan = findMealplanOnDate(mealplans, timestamp);
 
   if (mealplan === undefined) {
-    return defaultMessage + "\n\n" + linkToMealplan;
+    return undefined;
   }
 
   return formatMealplan(mealplan, today);
@@ -69,7 +74,7 @@ function formatMealplan(mealplan, today = Date.now()) {
 
   const formattedMealplan = title + "\n\n" + formattedCounters;
 
-  return escapeReservedCharacters(formattedMealplan) + "\n\n" + linkToMealplan;
+  return attachLinkToMealplan(escapeReservedCharacters(formattedMealplan));
 }
 
 /**
