@@ -4,7 +4,7 @@ import type { Api, Transformer } from "grammy/web";
 import type { BotFullInfo, Message, RichText, Update } from "grammy/types";
 import { vi } from "vitest";
 
-import type { Blocks } from "../src/mealplans.ts";
+import type { Blocks } from "../src/core.ts";
 
 /** Fixed bot identity, so tests never call `getMe`. */
 export const BOT_INFO: BotFullInfo = {

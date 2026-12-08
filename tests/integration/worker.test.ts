@@ -1,5 +1,6 @@
 import { beforeEach, expect, it, vi } from "vitest";
 
+import { CRONS } from "../../src/core.ts";
 import worker from "../../src/index.ts";
 import {
   BOT_INFO,
@@ -59,7 +60,7 @@ it("sends the daily meal plans to the registered chats", async () => {
   await worker.scheduled(
     {
       scheduledTime: Date.parse("2026-12-07T07:00:00Z"),
-      cron: "0 6,7 * * MON-FRI",
+      cron: CRONS.winterTime,
     },
     env,
   );

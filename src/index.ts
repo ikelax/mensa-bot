@@ -1,31 +1,31 @@
-import { Api, webhookCallback } from "grammy/web";
+// Part of the imperative shell (DESIGN.md): the Worker entry.
+import { webhookCallback, type Bot } from "grammy/web";
 
 import { createBot } from "./bot.ts";
-import { sendDailyMealPlans } from "./daily.ts";
+import { handleCron } from "./daily.ts";
 
 type Handler = (request: Request) => Promise<Response>;
 
-/** Created on the first request and kept for the isolate's lifetime, so `getMe` runs once. */
+/** Created once and kept for the isolate's lifetime, so `getMe` runs once. */
+let bot: Bot | undefined;
 let handleUpdate: Handler | undefined;
+
+function getBot(env: Env): Bot {
+  return (bot ??= createBot(env.BOT_TOKEN, env.CHATS));
+}
 
 /** Worker entry: Telegram updates via the webhook and the daily meal plans via Cron Triggers. */
 export default {
   /** Passes updates to the bot; grammY rejects requests without the secret token with 401. */
   fetch(request: Request, env: Env): Promise<Response> {
-    handleUpdate ??= webhookCallback(
-      createBot(env.BOT_TOKEN, env.CHATS),
-      "cloudflare-mod",
-      { secretToken: env.WEBHOOK_SECRET },
-    );
+    handleUpdate ??= webhookCallback(getBot(env), "cloudflare-mod", {
+      secretToken: env.WEBHOOK_SECRET,
+    });
     return handleUpdate(request);
   },
 
-  /** Sends the daily meal plans; it needs no `getMe`, so it only uses the API. */
+  /** Sends the daily meal plans with the bot's API. */
   scheduled(controller: ScheduledController, env: Env): Promise<void> {
-    return sendDailyMealPlans(
-      new Api(env.BOT_TOKEN),
-      env.CHATS,
-      controller.scheduledTime,
-    );
+    return handleCron(getBot(env).api, env.CHATS, controller);
   },
 };

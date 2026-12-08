@@ -26,15 +26,16 @@ At its heart are two functions:
 2. **The message** (`mealPlanMessage`): the meal plan message for a day, built from the three
    states.
 
-| Function                               | Gets                                                     | Returns                                                                        | SPEC.md                     |
-| -------------------------------------- | -------------------------------------------------------- | ------------------------------------------------------------------------------ | --------------------------- |
-| `parseDays(response)`                  | a response of Mensaar's `getMenu`                        | the meal plans of a canteen, or what is invalid                                | Canteens, Meal plan message |
-| `dayStates(plans, date, now?)`         | the meal plans, a day and, for `Heute`, the current time | per canteen: `open` with its meal plan, `closed` or `closedForToday`           | Terms                       |
-| `currentDay(plans, now)`               | the meal plans and the current time                      | the current day with its states, or nothing                                    | Terms, Heute                |
-| `availableDays(plans, now)`            | the meal plans and the current time                      | the available days with their day labels                                       | Terms, Menü, Inline queries |
-| `mealPlanMessage(date, today, states)` | the day, today and the states of the canteens            | the meal plan message as rich message blocks                                   | Meal plan message           |
-| `sendsDailyMealPlans(cron, time)`      | a Cron Trigger and the time it fired                     | whether the trigger is the one for the time Germany has, summer or winter time | Daily meal plans, Setup     |
-| texts                                  |                                                          | the bot's texts                                                                | Texts                       |
+| Function                               | Gets                                                                 | Returns                                                                        | SPEC.md                     |
+| -------------------------------------- | -------------------------------------------------------------------- | ------------------------------------------------------------------------------ | --------------------------- |
+| `parseDays(response)`                  | a response of Mensaar's `getMenu`                                    | the meal plans of a canteen, or what is invalid                                | Canteens, Meal plan message |
+| `dayStates(plans, date, time?)`        | the meal plans, a day and, for `Heute`, the current time on that day | per canteen: `open` with its meal plan, `closed` or `closedForToday`           | Terms                       |
+| `allClosed(states)`                    | the states of the canteens on a day                                  | whether all canteens are closed on that day                                    | Meal plan message           |
+| `currentDay(plans, now)`               | the meal plans and the current time                                  | the current day with its states, or nothing                                    | Terms, Heute                |
+| `availableDays(plans, now)`            | the meal plans and the current time                                  | the available days with their day labels                                       | Terms, Menü, Inline queries |
+| `mealPlanMessage(date, today, states)` | the day, today and the states of the canteens                        | the meal plan message as rich message blocks                                   | Meal plan message           |
+| `sendsDailyMealPlans(cron, time)`      | a Cron Trigger and the time it fired                                 | whether the trigger is the one for the time Germany has, summer or winter time | Daily meal plans, Setup     |
+| texts                                  |                                                                      | the bot's texts                                                                | Texts                       |
 
 The cases that deviate from the normal one all live in the core:
 
@@ -51,14 +52,14 @@ The cases that deviate from the normal one all live in the core:
 | `src/bot.ts`     | grammY handlers: reads the update and the clock, fetches, calls the core, replies                          |
 | `src/daily.ts`   | Cron Triggers: asks the core whether to send, fetches, sends to each registered chat, unregisters on `403` |
 
-| Entry point                | Shell                                 | Core                                                                    |
-| -------------------------- | ------------------------------------- | ----------------------------------------------------------------------- |
-| `Heute`, any other message | fetch, reply                          | `currentDay`, then `mealPlanMessage`                                    |
-| `Menü`                     | fetch, reply with the inline keyboard | `availableDays`                                                         |
-| a day in the menu          | fetch, reply                          | `dayStates` without the time, then `mealPlanMessage`                    |
-| inline query               | fetch, answer                         | `availableDays`, then `mealPlanMessage` for each day                    |
-| Cron Trigger               | fetch, list KV, send, delete on `403` | `sendsDailyMealPlans`, then `dayStates` for today and `mealPlanMessage` |
-| `/register`, `/unregister` | read and write KV, reply              | the texts                                                               |
+| Entry point                | Shell                                 | Core                                                                                      |
+| -------------------------- | ------------------------------------- | ----------------------------------------------------------------------------------------- |
+| `Heute`, any other message | fetch, reply                          | `currentDay`, then `mealPlanMessage`                                                      |
+| `Menü`                     | fetch, reply with the inline keyboard | `availableDays`                                                                           |
+| a day in the menu          | fetch, reply                          | `dayStates` without the time and `allClosed`, then `mealPlanMessage`                      |
+| inline query               | fetch, answer                         | `availableDays`, then `mealPlanMessage` for each day                                      |
+| Cron Trigger               | fetch, list KV, send, delete on `403` | `sendsDailyMealPlans`, then `dayStates` for today and `allClosed`, then `mealPlanMessage` |
+| `/register`, `/unregister` | read and write KV, reply              | the texts                                                                                 |
 
 ## Tests
 

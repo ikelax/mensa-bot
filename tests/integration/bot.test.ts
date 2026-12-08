@@ -1,16 +1,15 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { createBot, KEYBOARD } from "../../src/bot.ts";
 import {
   CHOOSE_DAY_MESSAGE,
-  createBot,
   helpMessage,
-  KEYBOARD,
   MENSAAR_UNAVAILABLE_MESSAGE,
   NO_MEAL_PLANS_MESSAGE,
   REGISTER_MESSAGES,
   START_MESSAGE,
-} from "../../src/bot.ts";
-import type { Blocks } from "../../src/mealplans.ts";
+  type Blocks,
+} from "../../src/core.ts";
 import {
   BOT_INFO,
   callbackQuery,

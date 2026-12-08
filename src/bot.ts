@@ -1,4 +1,5 @@
-// The web build of grammY uses the global `fetch`, which Workers provide.
+// Part of the imperative shell (DESIGN.md): the Telegram bot. The web build of grammY uses the
+// global `fetch`, which Workers provide.
 import {
   Bot,
   InlineKeyboard,
@@ -12,48 +13,19 @@ import {
   allClosed,
   availableDays,
   berlinTime,
+  CHOOSE_DAY_MESSAGE,
   currentDay,
-  dayLabel,
-  fetchMealPlans,
+  dayStates,
+  helpMessage,
   mealPlanMessage,
+  MENSAAR_UNAVAILABLE_MESSAGE,
+  NO_MEAL_PLANS_MESSAGE,
+  REGISTER_MESSAGES,
+  START_MESSAGE,
   type Blocks,
   type MealPlans,
-} from "./mealplans.ts";
-
-/** Reply to `/start` (HTML). */
-export const START_MESSAGE =
-  'Hallo! Schick mir eine beliebige Nachricht und ich schicke dir die aktuellen Speisepläne von <a href="https://mensaar.de">Mensaar</a>.\n\n' +
-  "Mit den Buttons unten bekommst du die aktuellen Speisepläne oder wählst im Menü einen Tag. /help zeigt mehr.";
-
-/** Reply to `/help`; `username` is the bot's own username. */
-export function helpMessage(username: string): string {
-  return (
-    "So benutzt du mich:\n" +
-    "• Heute oder eine beliebige Nachricht: Ich schicke dir die aktuellen Speisepläne.\n" +
-    "• Menü: Du wählst einen Tag.\n" +
-    "• /register: Ich schicke dir an Wochentagen um 8 Uhr die Speisepläne. /unregister beendet das.\n" +
-    `• In jedem Chat: Tipp @${username} und wähle einen Tag.`
-  );
-}
-
-/** Replies to `/register` and `/unregister` (SPEC.md, "Texts"). */
-export const REGISTER_MESSAGES = {
-  registered:
-    "Du bist angemeldet. Ab jetzt schicke ich dir an Wochentagen um 8 Uhr die Speisepläne.",
-  alreadyRegistered: "Du bist schon angemeldet.",
-  unregistered: "Du bist abgemeldet. Ich schicke dir keine Speisepläne mehr.",
-  notRegistered: "Du bist nicht angemeldet.",
-} as const;
-
-/** Sent with the days of the menu. */
-export const CHOOSE_DAY_MESSAGE = "Wähle einen Tag.";
-
-/** Sent instead of a meal plan message if all canteens are closed. */
-export const NO_MEAL_PLANS_MESSAGE = "Zurzeit gibt es keine Speisepläne.";
-
-/** Sent instead of a meal plan message if Mensaar can't be reached. */
-export const MENSAAR_UNAVAILABLE_MESSAGE =
-  "Mensaar ist zurzeit nicht erreichbar. Versuch es später noch einmal.";
+} from "./core.ts";
+import { fetchMealPlans } from "./mensaar.ts";
 
 /** Reply keyboard of the private chat (SPEC.md, "Keyboard"). */
 export const KEYBOARD = new Keyboard()
@@ -75,11 +47,9 @@ async function replyWithMealPlan(
   ctx: Context,
   blocks: Blocks | undefined,
 ): Promise<void> {
-  if (blocks === undefined) {
-    await reply(ctx, NO_MEAL_PLANS_MESSAGE);
-    return;
-  }
-  await ctx.replyWithRichMessage({ blocks }, { reply_markup: KEYBOARD });
+  await (blocks === undefined
+    ? reply(ctx, NO_MEAL_PLANS_MESSAGE)
+    : ctx.replyWithRichMessage({ blocks }, { reply_markup: KEYBOARD }));
 }
 
 /**
@@ -106,7 +76,7 @@ async function sendCurrentDay(ctx: Context): Promise<void> {
   const day = currentDay(plans, now);
   await replyWithMealPlan(
     ctx,
-    day && mealPlanMessage(plans, day.date, now, day.closedForToday),
+    day && mealPlanMessage(day.date, berlinTime(now).date, day.states),
   );
 }
 
@@ -116,16 +86,13 @@ async function sendMenu(ctx: Context): Promise<void> {
   if (plans === undefined) {
     return;
   }
-  const today = berlinTime(Date.now()).date;
-  const days = availableDays(plans, today);
+  const days = availableDays(plans, Date.now());
   if (days.length === 0) {
     await reply(ctx, NO_MEAL_PLANS_MESSAGE);
     return;
   }
   const keyboard = InlineKeyboard.from(
-    days.map((date) => [
-      InlineKeyboard.text(dayLabel(date, today), `day:${date}`),
-    ]),
+    days.map(({ date, label }) => [InlineKeyboard.text(label, `day:${date}`)]),
   );
   await ctx.reply(CHOOSE_DAY_MESSAGE, { reply_markup: keyboard });
 }
@@ -137,11 +104,12 @@ async function sendDay(ctx: Context, date: string): Promise<void> {
   if (plans === undefined) {
     return;
   }
+  const states = dayStates(plans, date);
   await replyWithMealPlan(
     ctx,
-    allClosed(plans, date)
+    allClosed(states)
       ? undefined
-      : mealPlanMessage(plans, date, Date.now()),
+      : mealPlanMessage(date, berlinTime(Date.now()).date, states),
   );
 }
 
@@ -160,49 +128,52 @@ async function answerInlineQuery(ctx: Context): Promise<void> {
     return;
   }
   const now = Date.now();
-  const today = berlinTime(now).date;
-  const days = availableDays(plans, today);
+  const days = availableDays(plans, now);
   if (days.length === 0) {
     await ctx.answerInlineQuery([textResult(NO_MEAL_PLANS_MESSAGE)], {
       cache_time: 0,
     });
     return;
   }
+  const today = berlinTime(now).date;
   await ctx.answerInlineQuery(
-    days.map((date) =>
-      InlineQueryResultBuilder.article(date, dayLabel(date, today)).rich({
-        blocks: mealPlanMessage(plans, date, now),
+    days.map(({ date, label }) =>
+      InlineQueryResultBuilder.article(date, label).rich({
+        blocks: mealPlanMessage(date, today, dayStates(plans, date)),
       }),
     ),
     { cache_time: 0 },
   );
 }
 
-/**
- * `/register` (`register` true) and `/unregister` (`register` false): adds or deletes the chat's
- * key in `chats` (SPEC.md, "Daily meal plans").
- */
-async function setRegistered(
+/** `/register`: adds the chat's key to `chats` (SPEC.md, "Daily meal plans"). */
+async function register(
   ctx: Context,
   chats: KVNamespace,
   chatId: number,
-  register: boolean,
 ): Promise<void> {
   const key = String(chatId);
-  if (((await chats.get(key)) !== null) === register) {
-    await reply(
-      ctx,
-      register
-        ? REGISTER_MESSAGES.alreadyRegistered
-        : REGISTER_MESSAGES.notRegistered,
-    );
+  if ((await chats.get(key)) !== null) {
+    await reply(ctx, REGISTER_MESSAGES.alreadyRegistered);
     return;
   }
-  await (register ? chats.put(key, "") : chats.delete(key));
-  await reply(
-    ctx,
-    register ? REGISTER_MESSAGES.registered : REGISTER_MESSAGES.unregistered,
-  );
+  await chats.put(key, "");
+  await reply(ctx, REGISTER_MESSAGES.registered);
+}
+
+/** `/unregister`: deletes the chat's key from `chats`. */
+async function unregister(
+  ctx: Context,
+  chats: KVNamespace,
+  chatId: number,
+): Promise<void> {
+  const key = String(chatId);
+  if ((await chats.get(key)) === null) {
+    await reply(ctx, REGISTER_MESSAGES.notRegistered);
+    return;
+  }
+  await chats.delete(key);
+  await reply(ctx, REGISTER_MESSAGES.unregistered);
 }
 
 /**
@@ -233,11 +204,9 @@ export function createBot(
   privateChat.command("help", (ctx) =>
     reply(ctx, helpMessage(String(ctx.me.username))),
   );
-  privateChat.command("register", (ctx) =>
-    setRegistered(ctx, chats, ctx.chat.id, true),
-  );
+  privateChat.command("register", (ctx) => register(ctx, chats, ctx.chat.id));
   privateChat.command("unregister", (ctx) =>
-    setRegistered(ctx, chats, ctx.chat.id, false),
+    unregister(ctx, chats, ctx.chat.id),
   );
   privateChat.hears("Menü", sendMenu);
   privateChat.callbackQuery(DAY_DATA, (ctx) =>

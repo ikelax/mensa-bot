@@ -1,12 +1,15 @@
+// Part of the imperative shell (DESIGN.md): sends the daily meal plans.
 import { GrammyError, type Api } from "grammy/web";
 
 import { KEYBOARD } from "./bot.ts";
 import {
   allClosed,
   berlinTime,
-  fetchMealPlans,
+  dayStates,
   mealPlanMessage,
-} from "./mealplans.ts";
+  sendsDailyMealPlans,
+} from "./core.ts";
+import { fetchMealPlans } from "./mensaar.ts";
 
 /** All keys of `chats`, i.e. the IDs of the registered chats. */
 async function registeredChats(chats: KVNamespace): Promise<string[]> {
@@ -21,24 +24,27 @@ async function registeredChats(chats: KVNamespace): Promise<string[]> {
 }
 
 /**
- * Sends today's meal plan message to every registered chat if it is 08:00 in Europe/Berlin
- * (SPEC.md, "Daily meal plans"). The Cron Triggers run at 06:00 and 07:00 UTC, so only one
- * of the two runs sends.
+ * Handles a Cron Trigger: sends today's meal plan message to every registered chat if the trigger
+ * sends the daily meal plans (SPEC.md, "Daily meal plans").
  */
-export async function sendDailyMealPlans(
+export async function handleCron(
   api: Api,
   chats: KVNamespace,
-  now: number,
+  { cron, scheduledTime }: ScheduledController,
 ): Promise<void> {
-  const { date, time } = berlinTime(now);
-  if (!time.startsWith("08:")) {
+  if (!sendsDailyMealPlans(cron, scheduledTime)) {
     return;
   }
   const plans = await fetchMealPlans();
-  if (plans === undefined || allClosed(plans, date)) {
+  if (plans === undefined) {
     return;
   }
-  const blocks = mealPlanMessage(plans, date, now);
+  const today = berlinTime(scheduledTime).date;
+  const states = dayStates(plans, today);
+  if (allClosed(states)) {
+    return;
+  }
+  const blocks = mealPlanMessage(today, today, states);
   for (const id of await registeredChats(chats)) {
     try {
       await api.sendRichMessage(id, { blocks }, { reply_markup: KEYBOARD });
