@@ -52,7 +52,7 @@ function day(date: string, counters: unknown[]) {
 function plans(responses: Record<string, unknown>): MealPlans {
   return CANTEENS.map((canteen) => {
     const result = parseDays(responses[canteen.id] ?? { days: [] });
-    if ("invalid" in result) {
+    if (!result.success) {
       throw new Error(result.invalid);
     }
     return { canteen, days: result.days };
@@ -94,6 +94,7 @@ describe("parseDays", () => {
       ],
     });
     expect(result).toEqual({
+      success: true,
       days: [
         {
           date: "2026-12-07",

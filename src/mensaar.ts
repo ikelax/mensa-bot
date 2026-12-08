@@ -7,8 +7,9 @@ const API = "https://mensaar.de/api/2/TFtD8CTykAXXwrW4WBU4/1/de/getMenu/";
 const TIMEOUT = 10_000;
 
 /**
- * Fetches the meal plans of all canteens. If Mensaar can't be reached or sends something that is
- * not a meal plan, the error is logged and the result is `undefined` (SPEC.md, "Errors").
+ * Fetches the meal plans of the three canteens in parallel. If Mensaar can't be reached or sends
+ * something that is not a meal plan, the error is logged and the result is `undefined` (SPEC.md,
+ * "Errors").
  */
 export async function fetchMealPlans(): Promise<MealPlans | undefined> {
   try {
@@ -23,7 +24,7 @@ export async function fetchMealPlans(): Promise<MealPlans | undefined> {
           );
         }
         const result = parseDays(await response.json());
-        if ("invalid" in result) {
+        if (!result.success) {
           throw new Error(
             `Mensaar sent no valid meal plan for ${canteen.id}:\n${result.invalid}`,
           );

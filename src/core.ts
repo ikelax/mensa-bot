@@ -105,11 +105,11 @@ export type DayPlan = z.output<typeof DayPlan>;
  */
 export function parseDays(
   response: unknown,
-): { days: DayPlan[] } | { invalid: string } {
+): { success: true; days: DayPlan[] } | { success: false; invalid: string } {
   const result = Days.safeParse(response);
   return result.success
-    ? { days: result.data }
-    : { invalid: z.prettifyError(result.error) };
+    ? { success: true, days: result.data }
+    : { success: false, invalid: z.prettifyError(result.error) };
 }
 
 /** The meal plans of a canteen. */
