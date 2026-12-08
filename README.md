@@ -4,7 +4,7 @@ Telegram bot for the meal plans of the canteens at Saarland University: Mensa/Me
 Barista and Mensagarten, taken from [Mensaar](https://mensaar.de). Write it a message and it
 replies with the current meal plans; with **Menü** you choose a day, and with `/register` you get
 the meal plans every weekday at 8:00. In any chat, type the bot's username to share a day's meal
-plans. Full behaviour: [SPEC.md](SPEC.md).
+plans. Full behaviour: [docs/SPEC.md](docs/SPEC.md), how it's built: [docs/DESIGN.md](docs/DESIGN.md).
 
 Runs on [Cloudflare Workers](https://developers.cloudflare.com/workers/) and receives updates
 via a webhook. Built with TypeScript and [grammY](https://grammy.dev).
@@ -117,6 +117,15 @@ without an account.
 3. Put that URL into `WEBHOOK_URL` in `.dev.vars` and run `npm run setup`. The quick tunnel's URL
    changes on every start, so repeat this step each time.
 4. Write to the test bot in Telegram. Changes to the code are reloaded by `npm run dev`.
+
+To try the daily meal plans, send `/register` to the test bot and, while `npm run dev` runs,
+invoke the Cron Trigger for the time Germany has now. Only that trigger sends
+([ADR 0003](docs/adr/0003-daily-meal-plans.md)).
+
+```sh
+# Winter time; in summer time, use cron=0+6+*+*+MON-FRI
+curl "http://localhost:8787/cdn-cgi/local/scheduled?cron=0+7+*+*+MON-FRI"
+```
 
 ## License
 

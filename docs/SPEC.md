@@ -197,8 +197,9 @@ So benutzt du mich:
 - Requests without the correct secret token (`X-Telegram-Bot-Api-Secret-Token`) are rejected
   with `401`.
 - Registered chats are stored in Workers KV, one key per chat ID with an empty value.
-- Cron Triggers run at 06:00 and 07:00 UTC from Monday to Friday. A run only sends the daily meal
-  plans if it is 08:00 in Europe/Berlin, so exactly one run sends, in winter and in summer time.
+- Two Cron Triggers run from Monday to Friday: at 06:00 UTC for summer time and at 07:00 UTC for
+  winter time, 08:00 in Germany each. A trigger only sends the daily meal plans if Germany has its
+  time, so exactly one of them sends.
 - After deploying, a setup script runs once and sets:
   - the webhook (`setWebhook`),
   - the commands (`setMyCommands`),

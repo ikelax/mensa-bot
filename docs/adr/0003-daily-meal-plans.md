@@ -11,9 +11,10 @@ offers KV (key-value) and D1 (SQL) for storage. Cron Triggers run in UTC, but 08
 
 - Registered chats are stored in Workers KV, one key per chat ID with an empty value. D1 would
   need a schema and migrations for what is only a set of IDs.
-- Cron Triggers run at 06:00 and 07:00 UTC from Monday to Friday (`0 6,7 * * MON-FRI`). The
-  `scheduled` handler only sends if it is 08:00 in Europe/Berlin, so exactly one run sends, in
-  winter and in summer time.
+- Two Cron Triggers run from Monday to Friday, `0 6 * * MON-FRI` for summer time and
+  `0 7 * * MON-FRI` for winter time. The `scheduled` handler tells them apart by
+  `controller.cron` and only sends if Germany has the trigger's time, so exactly one of them
+  sends.
 - The handler fetches the meal plans once, lists all keys and sends to the chats one after
   another.
 - If Telegram answers `403` (bot blocked, account deleted), the chat's key is deleted.

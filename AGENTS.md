@@ -2,8 +2,9 @@
 
 Telegram bot that sends the meal plans of three canteens at Saarland University. TypeScript +
 grammY, hosted on Cloudflare Workers. User-facing setup and usage live in [README.md](README.md);
-bot behaviour in [SPEC.md](SPEC.md) (the source of truth for what the bot does); design decisions
-in [docs/adr/](docs/adr/).
+bot behaviour in [docs/SPEC.md](docs/SPEC.md) (the source of truth for what the bot does); how
+the code is built, with its functional core and imperative shell, in
+[docs/DESIGN.md](docs/DESIGN.md); design decisions in [docs/adr/](docs/adr/).
 
 ## Unclear requirements
 
