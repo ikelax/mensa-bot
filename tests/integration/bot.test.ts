@@ -107,9 +107,9 @@ describe("Heute and other messages", () => {
     await bot.handleUpdate(privateMessage({ text: "Hallo" }));
     await bot.handleUpdate(privateMessage(command("/t")));
     const expected = [
-      "# Mo, 07.12. (heute)",
-      "## Mensa/Mensacafe",
-      "## Cafe Barista",
+      "### Mo, 07.12. (heute)",
+      "#### Mensa/Mensacafe",
+      "#### Cafe Barista",
       "**Mensagarten ist geschlossen**",
     ];
     expect(calls.map(richOutline)).toEqual([expected, expected, expected]);
@@ -121,9 +121,9 @@ describe("Heute and other messages", () => {
     await bot.handleUpdate(privateMessage({ text: "Heute" }));
     expect(calls.map(richOutline)).toEqual([
       [
-        "# Mo, 07.12. (heute)",
+        "### Mo, 07.12. (heute)",
         "**Mensa/Mensacafe hat bereits geschlossen**",
-        "## Cafe Barista",
+        "#### Cafe Barista",
         "**Mensagarten ist geschlossen**",
       ],
     ]);
@@ -133,7 +133,7 @@ describe("Heute and other messages", () => {
     setTime("2026-12-07T18:00:00Z");
     const { bot, calls } = setUp();
     await bot.handleUpdate(privateMessage({ text: "Heute" }));
-    expect(calls.map(richOutline)[0]?.[0]).toBe("# Di, 08.12. (morgen)");
+    expect(calls.map(richOutline)[0]?.[0]).toBe("### Di, 08.12. (morgen)");
   });
 
   it("say that there are no meal plans if all canteens are closed", async () => {
@@ -189,9 +189,9 @@ describe("Menü", () => {
     });
     expect(calls.slice(1).map(richOutline)).toEqual([
       [
-        "# Mo, 07.12. (heute)",
-        "## Mensa/Mensacafe",
-        "## Cafe Barista",
+        "### Mo, 07.12. (heute)",
+        "#### Mensa/Mensacafe",
+        "#### Cafe Barista",
         "**Mensagarten ist geschlossen**",
       ],
     ]);
@@ -232,8 +232,8 @@ describe("inline queries", () => {
         outline(input_message_content.rich_message.blocks)[0],
       ]),
     ).toEqual([
-      ["2026-12-17", "Do, 17.12. (heute)", "# Do, 17.12. (heute)"],
-      ["2026-12-18", "Fr, 18.12. (morgen)", "# Fr, 18.12. (morgen)"],
+      ["2026-12-17", "Do, 17.12. (heute)", "### Do, 17.12. (heute)"],
+      ["2026-12-18", "Fr, 18.12. (morgen)", "### Fr, 18.12. (morgen)"],
     ]);
   });
 

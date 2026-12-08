@@ -86,9 +86,9 @@ it("sends today's meal plan message to every registered chat", async () => {
   expect(reply_markup).toEqual(KEYBOARD);
   // Opening hours don't matter here.
   expect(outline(rich_message.blocks)).toEqual([
-    "# Mo, 07.12. (heute)",
-    "## Mensa/Mensacafe",
-    "## Cafe Barista",
+    "### Mo, 07.12. (heute)",
+    "#### Mensa/Mensacafe",
+    "#### Cafe Barista",
     "**Mensagarten ist geschlossen**",
   ]);
 });

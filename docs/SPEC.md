@@ -32,9 +32,9 @@ The meal plans come from the Mensaar API (`getMenu/<location>`).
 Every answer with meal plans is one message with the meal plans of all three canteens on one day:
 
 ```
-Mo, 07.12. (heute)                            ← heading 1: day label
+Mo, 07.12. (heute)                            ← heading 3: day label
 
-Mensa/Mensacafe                               ← heading 2: canteen
+Mensa/Mensacafe                               ← heading 4: canteen
 Menü 1 - Aufgang B                            ← counter: displayName - description, bold, underlined
 Chili sin carne für 3,10€                     ← meal: name and student price
 Nachos                                        ← one line per component

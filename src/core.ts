@@ -224,7 +224,7 @@ function bold(text: RichText): RichText {
  * A heading and the meals of `counters` as in the current bot. If Mensaar sent no opening hours
  * for one of them, the heading says so.
  */
-function section(title: string, counters: Counter[]): Blocks[number] {
+function section(title: string, counters: Counter[]): RichText {
   const heading = counters.every(({ hasOpeningHours }) => hasOpeningHours)
     ? title
     : `${title} (ohne Öffnungszeiten)`;
@@ -236,17 +236,10 @@ function section(title: string, counters: Counter[]): Blocks[number] {
       ].join("\n"),
     ),
   );
-  return {
-    type: "paragraph",
-    text: [
-      bold({ type: "underline", text: heading }),
-      "\n",
-      meals.join("\n\n"),
-    ],
-  };
+  return [bold({ type: "underline", text: heading }), "\n", meals.join("\n\n")];
 }
 
-function sections(canteen: Canteen, day: DayPlan): Blocks {
+function sections(canteen: Canteen, day: DayPlan): RichText[] {
   if (canteen.hasCounters) {
     return day.counters.map((counter) =>
       section(`${counter.displayName} - ${counter.description}`, [counter]),
@@ -269,7 +262,7 @@ export function mealPlanMessage(
   states: CanteenState[],
 ): Blocks {
   return [
-    { type: "heading", size: 1, text: dayLabel(date, today) },
+    { type: "heading", size: 3, text: dayLabel(date, today) },
     ...states.flatMap((state): Blocks => {
       switch (state.state) {
         case "closed":
@@ -286,19 +279,27 @@ export function mealPlanMessage(
               text: bold(`${state.canteen.name} hat bereits geschlossen`),
             },
           ];
-        case "open":
-          return [
-            { type: "heading", size: 2, text: state.canteen.name },
+        case "open": {
+          // Telegram shows no blank line between blocks, so the sections and the link are one
+          // paragraph, separated by blank lines.
+          const parts: RichText[] = [
             ...sections(state.canteen, state.day),
             {
-              type: "paragraph",
-              text: {
-                type: "url",
-                text: "Speiseplan",
-                url: `https://mensaar.de/#/menu/${state.canteen.id}`,
-              },
+              type: "url",
+              text: "Speiseplan",
+              url: `https://mensaar.de/#/menu/${state.canteen.id}`,
             },
           ];
+          return [
+            { type: "heading", size: 4, text: state.canteen.name },
+            {
+              type: "paragraph",
+              text: parts.flatMap((part, index) =>
+                index === 0 ? [part] : ["\n\n", part],
+              ),
+            },
+          ];
+        }
       }
     }),
   ];

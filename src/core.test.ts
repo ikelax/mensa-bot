@@ -283,10 +283,8 @@ describe("mealPlanMessage", () => {
     });
     const states = dayStates(result, "2026-12-07");
     expect(toText(mealPlanMessage("2026-12-07", "2026-12-07", states))).toBe(
-      `# Mo, 07.12. (heute)
-
-## Mensa/Mensacafe
-
+      `### Mo, 07.12. (heute)
+#### Mensa/Mensacafe
 **__Menü 1 - Aufgang A__**
 Picadillo für 3,65€
 Cous-Cous
@@ -298,9 +296,7 @@ Salatbuffet für 3,70€
 Bratwurst für ???€
 
 [Speiseplan](https://mensaar.de/#/menu/sb)
-
-## Cafe Barista
-
+#### Cafe Barista
 **__Mittagessen__**
 Linsensuppe für 3,30€
 Körnerbrötchen
@@ -309,9 +305,7 @@ Körnerbrötchen
 Mac&Cheese für 4,10€
 
 [Speiseplan](https://mensaar.de/#/menu/b4r1sta)
-
-## Mensagarten
-
+#### Mensagarten
 **__Mittagessen__**
 Linsensuppe für 3,30€
 Körnerbrötchen
@@ -367,9 +361,9 @@ Wrap für 4,10€`,
     expect(
       outline(mealPlanMessage("2026-12-07", "2026-12-07", states)),
     ).toEqual([
-      "# Mo, 07.12. (heute)",
+      "### Mo, 07.12. (heute)",
       "**Mensa/Mensacafe hat bereits geschlossen**",
-      "## Cafe Barista",
+      "#### Cafe Barista",
       "**Mensagarten ist geschlossen**",
     ]);
   });

@@ -213,7 +213,8 @@ function richText(text: RichText): string {
 
 /**
  * Rich message blocks as Markdown-like text, so tests can compare whole messages: headings
- * start with `#`, bold is `**`, underline `__`; blocks are separated by a blank line.
+ * start with `#`, bold is `**`, underline `__`. Blocks are separated by a line break only, since
+ * Telegram shows no blank line between them.
  */
 export function toText(blocks: Blocks): string {
   return blocks
@@ -227,12 +228,12 @@ export function toText(blocks: Blocks): string {
           throw new Error(`unexpected block ${block.type}`);
       }
     })
-    .join("\n\n");
+    .join("\n");
 }
 
 /** Only the headings and the bold paragraphs of a meal plan message. */
 export function outline(blocks: Blocks): string[] {
-  return toText(blocks)
-    .split("\n\n")
-    .filter((line) => /^(#|\*\*[^_])/.test(line));
+  return blocks
+    .map((block) => toText([block]))
+    .filter((text) => /^(#|\*\*[^_])/.test(text));
 }

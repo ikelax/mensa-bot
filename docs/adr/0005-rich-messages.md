@@ -9,10 +9,12 @@ messages (`sendRichMessage`) support headings, also as inline query results
 
 ## Decision
 
-- Meal plan messages are sent as rich messages, with the day label as heading 1 and the canteen
-  names as heading 2.
+- Meal plan messages are sent as rich messages, with the day label as heading 3 and the canteen
+  names as heading 4.
 - The messages are built from blocks (`InputRichBlock`), not from HTML or Markdown, so Mensaar's
   texts need no escaping. A paragraph's lines are separated by line breaks in its text.
+- Telegram shows no blank line between blocks. So the counters and the link of a canteen are one
+  paragraph, separated by blank lines in its text.
 - If Telegram doesn't show rich messages properly, meal plan messages use classic formatting:
   headings become bold, underlined text, and canteen names are in capitals. The outcome is
   recorded in a new ADR.
