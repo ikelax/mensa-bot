@@ -25,8 +25,8 @@ async function registeredChats(chats: KVNamespace): Promise<string[]> {
 
 /**
  * Handles a Cron Trigger: if it is the trigger for 08:00 in Germany (there is one each for summer
- * and winter time), sends today's meal plan message to every registered chat (SPEC.md, "Daily meal
- * plans").
+ * and winter time), sends today's meal plan message to every registered chat
+ * (docs/spec/daily-meal-plans.md).
  */
 export async function handleCron(
   api: Api,

@@ -13,8 +13,11 @@ let handleUpdate: Handler | undefined;
 export default {
   /** Passes updates to the bot; grammY rejects requests without the secret token with 401. */
   fetch(request: Request, env: Env): Promise<Response> {
+    // API calls time out before grammY's webhook does (after 10 s), so the error boundary
+    // handles the error and Telegram does not resend the update (SPEC.md, "Errors"). An update
+    // calls Mensaar (3 s, src/mensaar.ts) and the Bot API at most twice: 3 + 2 × 3 = 9 s.
     handleUpdate ??= webhookCallback(
-      createBot(env.BOT_TOKEN, env.CHATS),
+      createBot(env.BOT_TOKEN, env.CHATS, { client: { timeoutSeconds: 3 } }),
       "cloudflare-mod",
       { secretToken: env.WEBHOOK_SECRET },
     );

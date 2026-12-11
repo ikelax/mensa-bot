@@ -1,0 +1,9 @@
+{
+  "testRunner": "vitest",
+  "checkers": ["typescript"],
+  "tsconfigFile": "tsconfig.json",
+  "mutate": ["src/**/*.ts", "!src/**/*.test.ts"],
+  "reporters": ["html", "clear-text", "progress"],
+  "incremental": true,
+  "thresholds": { "high": 80, "low": 60, "break": 50 }
+}

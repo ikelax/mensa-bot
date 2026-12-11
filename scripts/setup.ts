@@ -1,10 +1,10 @@
-// Sets the webhook, commands and descriptions once after deploying (SPEC.md, "Setup").
+// Sets the webhook, commands and descriptions once after deploying (docs/spec/setup.md).
 // Run with `npm run setup` (test bot, loads .dev.vars) or `npm run setup:prod` (production bot,
 // loads .prod.vars).
 import { Api } from "grammy/web";
 import type { BotCommand } from "grammy/types";
 
-/** Description shown in an empty chat with the bot (SPEC.md, "Descriptions"). */
+/** Description shown in an empty chat with the bot (docs/spec/setup.md, "Descriptions"). */
 const DESCRIPTION =
   "Ich schicke dir die Speisepläne der Mensa/Mensacafe, des Cafe Barista und des Mensagartens an der Universität des Saarlandes.";
 

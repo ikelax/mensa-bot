@@ -27,7 +27,7 @@ export const CANTEENS: readonly Canteen[] = [
   { id: "mensagarten", name: "Mensagarten", hasCounters: false },
 ];
 
-/** Opening hours of a counter for which Mensaar sends none (SPEC.md, "Meal plan message"). */
+/** Opening hours of a counter for which Mensaar sends none (docs/spec/meal-plan-message.md). */
 const DEFAULT_OPENING_HOURS = { start: "11:30", end: "18:00" };
 
 /** A timestamp of Mensaar like `2026-12-07T00:00:00.000Z`. */
@@ -255,7 +255,10 @@ function sections(canteen: Canteen, day: DayPlan): RichText[] {
     .map(([title, counters]) => section(title, counters));
 }
 
-/** The meal plan message for `date` from the states of the canteens (SPEC.md, "Meal plan message"). */
+/**
+ * The meal plan message for `date` from the states of the canteens
+ * (docs/spec/meal-plan-message.md).
+ */
 export function mealPlanMessage(
   date: string,
   today: string,
@@ -307,7 +310,7 @@ export function mealPlanMessage(
 
 /**
  * The Cron Triggers in `wrangler.jsonc`, from Monday to Friday: 08:00 in Germany is 06:00 UTC in
- * summer time and 07:00 UTC in winter time (SPEC.md, "Setup").
+ * summer time and 07:00 UTC in winter time (docs/spec/daily-meal-plans.md, "Schedule").
  */
 export const CRONS = {
   summerTime: "0 6 * * MON-FRI",
@@ -316,7 +319,7 @@ export const CRONS = {
 
 /**
  * Whether the Cron Trigger `cron`, fired at `time`, sends the daily meal plans: only the one for
- * the time Germany has, summer or winter time, does (SPEC.md, "Setup").
+ * the time Germany has, summer or winter time, does (docs/spec/daily-meal-plans.md, "Schedule").
  */
 export function sendsDailyMealPlans(cron: string, time: number): boolean {
   const summerTime = tzOffset("Europe/Berlin", new Date(time)) === 120;
@@ -346,7 +349,7 @@ export function helpMessage(username: string): string {
   );
 }
 
-/** Replies to `/register` and `/unregister` (SPEC.md, "Texts"). */
+/** Replies to `/register` and `/unregister` (docs/spec/daily-meal-plans.md). */
 export const REGISTER_MESSAGES = {
   registered:
     "Du bist angemeldet. Ab jetzt schicke ich dir an Wochentagen um 8 Uhr die Speisepläne.",

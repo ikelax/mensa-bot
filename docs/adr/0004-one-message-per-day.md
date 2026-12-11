@@ -10,7 +10,7 @@ groups, a reply keyboard would be shown to every member.
 ## Decision
 
 - Every answer with meal plans is one message with all three canteens on one day; closed canteens
-  are only mentioned (SPEC.md, "Meal plan message").
+  are only mentioned (spec/meal-plan-message.md).
 - The private chat has a reply keyboard with `Heute` and `Menü`. `Menü` lists the available days
   in an inline keyboard; the day is in the callback data, so the bot keeps no state.
 - In groups and channels, only inline queries are supported. They work without adding the bot to

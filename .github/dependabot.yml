@@ -9,6 +9,10 @@ updates:
       - dependency-name: typescript
         update-types:
           ["version-update:semver-major", "version-update:semver-minor"]
+    groups:
+      # The Stryker packages require exactly the same version of each other.
+      stryker:
+        patterns: ["@stryker-mutator/*"]
   - package-ecosystem: github-actions
     directory: /
     schedule:

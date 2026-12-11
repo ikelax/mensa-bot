@@ -2,13 +2,14 @@
 
 Telegram bot that sends the meal plans of three canteens at Saarland University. TypeScript +
 grammY, hosted on Cloudflare Workers. User-facing setup and usage live in [README.md](README.md);
-bot behaviour in [docs/SPEC.md](docs/SPEC.md) (the source of truth for what the bot does); how
-the code is built, with its functional core and imperative shell, in
-[docs/DESIGN.md](docs/DESIGN.md); design decisions in [docs/adr/](docs/adr/).
+bot behaviour in [docs/SPEC.md](docs/SPEC.md) and the feature specs in [docs/spec/](docs/spec/)
+(the source of truth for what the bot does); how the code is built, with its functional core and
+imperative shell, in [docs/DESIGN.md](docs/DESIGN.md); design decisions in
+[docs/adr/](docs/adr/).
 
 ## Unclear requirements
 
-If SPEC.md, an ADR or a task is unclear or doesn't cover a case, ask before implementing
+If a spec, an ADR or a task is unclear or doesn't cover a case, ask before implementing
 anything. Don't decide it yourself and don't invent special cases.
 
 ## Claims
@@ -49,11 +50,23 @@ them. When you tell the user about one, name the source and quote it.
 | All tests                      | `npm test`                                                     |
 | Single test file               | `npm test -- path/to/file.test.ts`                             |
 | Coverage                       | `npm run test:coverage`                                        |
+| Mutation testing               | `npm run test:mutation` (`stryker run`)                        |
+| Audit runtime dependencies     | `npm audit --omit=dev`                                         |
+
+## Workflow
+
+- One small task per branch and pull request: one feature, one PR. Split large changes into
+  several PRs.
+- Before implementing, show a short plan (what changes, which tests) and wait until it is
+  approved.
+- Change only what the task asks for: no unrelated refactorings, no new dependencies (see
+  [Boundaries](#boundaries)).
+- Never catch an error without handling it.
 
 ## Definition of done
 
-1. `typecheck`, `lint`, `format:check` and `test:coverage` all pass, and
-   `npm run deploy:dry-run` succeeds.
+1. `typecheck`, `lint`, `format:check`, `test:coverage` and `test:mutation` all pass,
+   `npm audit --omit=dev` finds nothing, and `npm run deploy:dry-run` succeeds.
 2. New or changed behaviour is covered by tests; bug fixes start with a failing test.
 3. Coverage stays at 100% (Vitest threshold 100%).
 4. Docs are updated (TSDoc, README, ADR — see [Documentation](#documentation)).
@@ -95,14 +108,14 @@ The bot is small; keep the code small too.
 ## grammY on Cloudflare Workers
 
 - Use grammY's plain `Context`; no sessions, no custom context type. The menu keeps the chosen
-  day in callback data (SPEC.md, "Menü").
+  day in callback data (docs/spec/menu.md).
 - Keep handlers thin: read input from `ctx` → reply.
 - Never call `bot.start()` (no long polling on Workers). Webhook, commands and descriptions
   are set by `scripts/setup.ts`, never at request time.
 - `bot.catch` does not apply with webhooks. All handlers sit behind one
   `bot.errorBoundary(handler)` that logs the error with `console.error` (visible in Workers logs).
 - The `scheduled` handler sends with `bot.api`. It logs an error for one chat and continues with
-  the next (SPEC.md, "Daily meal plans").
+  the next (docs/spec/daily-meal-plans.md).
 - Create the bot once per isolate (module-level cache), so `getMe` runs once and not on every
   update.
 - Configuration and the KV namespace come from the Worker's `env` binding, typed by
@@ -137,15 +150,30 @@ The bot is small; keep the code small too.
   secret token) and its `scheduled` with a fake controller.
 - Prefer a few clear example cases over many; no property-based testing.
 - Test behaviour, not implementation details. No snapshot tests for logic.
+- Each acceptance criterion of the specs is covered by exactly one test.
+- Never weaken, skip or mock away a test, and never hard-code a special case, to make tests pass.
+  Fix the code instead.
+- A surviving mutant marks code no test really checks: add or fix a test. Only for a mutant that
+  no test can kill (an equivalent mutant), disable only its mutator with
+  `// Stryker disable next-line <Mutator>: <reason>` (e.g. `StringLiteral`), not `all`, so the
+  other mutants on that line are still tested.
 
 ## Documentation
 
 - TSDoc on every exported function, type and constant: what it does and why, not how.
 - README: setup, configuration (secrets and vars), running, deployment. Update it whenever
   commands or configuration change.
+- Behaviour: `docs/SPEC.md` holds what all features share (canteens, terms, data, ignored input,
+  errors); each feature has its own spec in `docs/spec/`. A feature spec is at most one page;
+  split a longer one. Only `docs/SPEC.md`, the central document for the domain and the data, may
+  be longer.
+- Acceptance criteria are written as Given/When/Then.
 - Architecture, dependency and tooling decisions are recorded as ADRs in
-  `docs/adr/NNNN-short-title.md` (sections: Context, Decision, Consequences).
+  `docs/adr/NNNN-short-title.md`, at most one page, with the sections Decision, Why, What changes,
+  Risks and Open questions. ADRs before 0009 use Context, Decision and Consequences.
   Accepted ADRs are never edited; supersede them with a new one.
+- Delete outdated docs instead of keeping them: they mislead future agents. ADRs are not deleted
+  but superseded.
 - An ADR counts as accepted once it is merged into `main`. Before that, it is only a proposal:
   not binding, and to be read with caution.
 - Follow accepted ADRs. To change a decision, propose a new ADR.
@@ -156,4 +184,5 @@ The bot is small; keep the code small too.
   variable in `.dev.vars.example` and `.prod.vars.example`.
 - Ask before adding or removing dependencies or changing tsconfig, ESLint, Prettier, Vitest,
   Wrangler or CI config. Propose the change and, if accepted, add an ADR.
-- Never lower the coverage threshold or disable lint rules to make checks pass. Fix the code instead.
+- Never lower the coverage or mutation score thresholds or disable lint rules to make checks pass.
+  Fix the code instead.

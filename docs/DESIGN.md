@@ -1,7 +1,7 @@
 # DESIGN.md
 
-How the bot is built. What it does is in [SPEC.md](SPEC.md), the decisions behind it in
-[adr/](adr/).
+How the bot is built. What it does is in [SPEC.md](SPEC.md) and [spec/](spec/), the decisions
+behind it in [adr/](adr/).
 
 ## Functional core, imperative shell
 
@@ -26,16 +26,16 @@ At its heart are two functions:
 2. **The message** (`mealPlanMessage`): the meal plan message for a day, built from the three
    states.
 
-| Function                               | Gets                                                                 | Returns                                                                        | SPEC.md                     |
-| -------------------------------------- | -------------------------------------------------------------------- | ------------------------------------------------------------------------------ | --------------------------- |
-| `parseDays(response)`                  | a response of Mensaar's `getMenu`                                    | the meal plans of a canteen, or what is invalid                                | Canteens, Meal plan message |
-| `dayStates(plans, date, time?)`        | the meal plans, a day and, for `Heute`, the current time on that day | per canteen: `open` with its meal plan, `closed` or `closedForToday`           | Terms                       |
-| `allClosed(states)`                    | the states of the canteens on a day                                  | whether all canteens are closed on that day                                    | Meal plan message           |
-| `currentDay(plans, now)`               | the meal plans and the current time                                  | the current day with its states, or nothing                                    | Terms, Heute                |
-| `availableDays(plans, now)`            | the meal plans and the current time                                  | the available days with their day labels                                       | Terms, Menü, Inline queries |
-| `mealPlanMessage(date, today, states)` | the day, today and the states of the canteens                        | the meal plan message as rich message blocks                                   | Meal plan message           |
-| `sendsDailyMealPlans(cron, time)`      | a Cron Trigger and the time it fired                                 | whether the trigger is the one for the time Germany has, summer or winter time | Daily meal plans, Setup     |
-| texts                                  |                                                                      | the bot's texts                                                                | Texts                       |
+| Function                               | Gets                                                                 | Returns                                                                        | Spec                                                   |
+| -------------------------------------- | -------------------------------------------------------------------- | ------------------------------------------------------------------------------ | ------------------------------------------------------ |
+| `parseDays(response)`                  | a response of Mensaar's `getMenu`                                    | the meal plans of a canteen, or what is invalid                                | SPEC.md (Canteens), meal-plan-message                  |
+| `dayStates(plans, date, time?)`        | the meal plans, a day and, for `Heute`, the current time on that day | per canteen: `open` with its meal plan, `closed` or `closedForToday`           | SPEC.md (Terms)                                        |
+| `allClosed(states)`                    | the states of the canteens on a day                                  | whether all canteens are closed on that day                                    | meal-plan-message                                      |
+| `currentDay(plans, now)`               | the meal plans and the current time                                  | the current day with its states, or nothing                                    | SPEC.md (Terms), private-chat (Heute)                  |
+| `availableDays(plans, now)`            | the meal plans and the current time                                  | the available days with their day labels                                       | SPEC.md (Terms), menu, inline-queries                  |
+| `mealPlanMessage(date, today, states)` | the day, today and the states of the canteens                        | the meal plan message as rich message blocks                                   | meal-plan-message                                      |
+| `sendsDailyMealPlans(cron, time)`      | a Cron Trigger and the time it fired                                 | whether the trigger is the one for the time Germany has, summer or winter time | daily-meal-plans                                       |
+| texts                                  |                                                                      | the bot's texts                                                                | private-chat, menu, daily-meal-plans, SPEC.md (Errors) |
 
 The cases that deviate from the normal one all live in the core:
 

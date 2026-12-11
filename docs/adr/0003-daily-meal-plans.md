@@ -2,10 +2,10 @@
 
 ## Context
 
-Chats can register to get the meal plans from Monday to Friday at 08:00 German time (SPEC.md,
-"Daily meal plans"). This needs storage for the registered chats and a schedule. Cloudflare
-offers KV (key-value) and D1 (SQL) for storage. Cron Triggers run in UTC, but 08:00 in Germany is
-07:00 UTC in winter and 06:00 UTC in summer.
+Chats can register to get the meal plans from Monday to Friday at 08:00 German time
+(spec/daily-meal-plans.md). This needs storage for the registered chats and a schedule.
+Cloudflare offers KV (key-value) and D1 (SQL) for storage. Cron Triggers run in UTC, but 08:00 in
+Germany is 07:00 UTC in winter and 06:00 UTC in summer.
 
 ## Decision
 

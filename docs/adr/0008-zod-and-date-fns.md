@@ -13,7 +13,7 @@ own, since Workers don't allow generating code at runtime (`new Function`).
 - Mensaar's responses are validated with [zod](https://zod.dev) 4: the regular `zod`, not
   `zod/mini`, since its chained API reads more easily. The schemas in `src/mealplans.ts`
   describe the part of a response the bot uses and turn it into meal plans: dates and times from
-  timestamps, `???` for missing prices and default opening hours (SPEC.md, "Meal plan message").
+  timestamps, `???` for missing prices and default opening hours (spec/meal-plan-message.md).
 - The types of the parsed data are inferred from the schemas (`z.output<typeof DayPlan>`), not
   written by hand.
 

@@ -27,7 +27,7 @@ import {
 } from "./core.ts";
 import { fetchMealPlans } from "./mensaar.ts";
 
-/** Reply keyboard of the private chat (SPEC.md, "Keyboard"). */
+/** Reply keyboard of the private chat (docs/spec/private-chat.md, "Keyboard"). */
 export const KEYBOARD = new Keyboard()
   .text("Heute")
   .text("Menü")
@@ -66,7 +66,7 @@ async function fetchMealPlansOrReply(
   return plans;
 }
 
-/** `Heute` and any other message (SPEC.md, "Heute"). */
+/** `Heute` and any other message (docs/spec/private-chat.md, "Heute"). */
 async function sendCurrentDay(ctx: Context): Promise<void> {
   const plans = await fetchMealPlansOrReply(ctx);
   if (plans === undefined) {
@@ -80,7 +80,7 @@ async function sendCurrentDay(ctx: Context): Promise<void> {
   );
 }
 
-/** `Menü`: the available days as an inline keyboard (SPEC.md, "Menü"). */
+/** `Menü`: the available days as an inline keyboard (docs/spec/menu.md). */
 async function sendMenu(ctx: Context): Promise<void> {
   const plans = await fetchMealPlansOrReply(ctx);
   if (plans === undefined) {
@@ -118,7 +118,7 @@ function textResult(text: string) {
   return InlineQueryResultBuilder.article("none", text).text(text);
 }
 
-/** Inline queries: one result per available day (SPEC.md, "Inline queries"). */
+/** Inline queries: one result per available day (docs/spec/inline-queries.md). */
 async function answerInlineQuery(ctx: Context): Promise<void> {
   const plans = await fetchMealPlans();
   if (plans === undefined) {
@@ -146,7 +146,7 @@ async function answerInlineQuery(ctx: Context): Promise<void> {
   );
 }
 
-/** `/register`: adds the chat's key to `chats` (SPEC.md, "Daily meal plans"). */
+/** `/register`: adds the chat's key to `chats` (docs/spec/daily-meal-plans.md). */
 async function register(
   ctx: Context,
   chats: KVNamespace,

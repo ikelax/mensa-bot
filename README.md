@@ -4,7 +4,8 @@ Telegram bot for the meal plans of the canteens at Saarland University: Mensa/Me
 Barista and Mensagarten, taken from [Mensaar](https://mensaar.de). Write it a message and it
 replies with the current meal plans; with **Menü** you choose a day, and with `/register` you get
 the meal plans every weekday at 8:00. In any chat, type the bot's username to share a day's meal
-plans. Full behaviour: [docs/SPEC.md](docs/SPEC.md), how it's built: [docs/DESIGN.md](docs/DESIGN.md).
+plans. Full behaviour: [docs/SPEC.md](docs/SPEC.md) and [docs/spec/](docs/spec/), how it's
+built: [docs/DESIGN.md](docs/DESIGN.md).
 
 Runs on [Cloudflare Workers](https://developers.cloudflare.com/workers/) and receives updates
 via a webhook. Built with TypeScript and [grammY](https://grammy.dev).
@@ -77,14 +78,15 @@ The daily meal plans are sent by Cron Triggers (`triggers` in `wrangler.jsonc`),
 
 ## Development
 
-| Task                   | Command                                   |
-| ---------------------- | ----------------------------------------- |
-| Run locally            | `npm run dev`                             |
-| Type check             | `npm run typecheck`                       |
-| Regenerate `Env` types | `npm run types`                           |
-| Lint (fix)             | `npm run lint` (`npm run lint:fix`)       |
-| Format (check)         | `npm run format` (`npm run format:check`) |
-| Tests (with coverage)  | `npm test` (`npm run test:coverage`)      |
+| Task                   | Command                                                 |
+| ---------------------- | ------------------------------------------------------- |
+| Run locally            | `npm run dev`                                           |
+| Type check             | `npm run typecheck`                                     |
+| Regenerate `Env` types | `npm run types`                                         |
+| Lint (fix)             | `npm run lint` (`npm run lint:fix`)                     |
+| Format (check)         | `npm run format` (`npm run format:check`)               |
+| Tests (with coverage)  | `npm test` (`npm run test:coverage`)                    |
+| Mutation testing       | `npm run test:mutation` (report in `reports/mutation/`) |
 
 `npm run dev` serves the Worker locally with the values from `.dev.vars`. To try it with
 Telegram, see [Local testing](#local-testing); tests need neither Telegram nor Mensaar. They use

@@ -3,8 +3,11 @@ import { CANTEENS, parseDays, type MealPlans } from "./core.ts";
 
 const API = "https://mensaar.de/api/2/TFtD8CTykAXXwrW4WBU4/1/de/getMenu/";
 
-/** After this many milliseconds, Mensaar counts as not reachable. */
-const TIMEOUT = 10_000;
+/**
+ * After this many milliseconds, Mensaar counts as not reachable. Short enough that an update
+ * still fits into grammY's webhook timeout (src/index.ts).
+ */
+const TIMEOUT = 3_000;
 
 /**
  * Fetches the meal plans of the three canteens in parallel. If Mensaar can't be reached or sends
