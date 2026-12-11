@@ -1,15 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { createBot, KEYBOARD } from "../../src/bot.ts";
-import {
-  CHOOSE_DAY_MESSAGE,
-  helpMessage,
-  MENSAAR_UNAVAILABLE_MESSAGE,
-  NO_MEAL_PLANS_MESSAGE,
-  REGISTER_MESSAGES,
-  START_MESSAGE,
-  type Blocks,
-} from "../../src/core.ts";
+import { REGISTER_MESSAGES, type Blocks } from "../../src/core.ts";
 import {
   BOT_INFO,
   callbackQuery,
@@ -23,6 +15,11 @@ import {
   stubMensaar,
   USER_ID,
 } from "../helpers.ts";
+
+// Texts from the specs, written out so that a changed text fails the tests.
+const NO_MEAL_PLANS = "Zurzeit gibt es keine Speisepläne.";
+const MENSAAR_UNAVAILABLE =
+  "Mensaar ist zurzeit nicht erreichbar. Versuch es später noch einmal.";
 
 function setUp() {
   const chats = new MemoryKV();
@@ -85,13 +82,15 @@ describe("commands", () => {
     await bot.handleUpdate(privateMessage(command("/start")));
     await bot.handleUpdate(privateMessage(command("/help")));
     expect(calls.map(text)).toEqual([
-      START_MESSAGE,
-      helpMessage("mensa_test_bot"),
+      'Hallo! Schick mir eine beliebige Nachricht und ich schicke dir die aktuellen Speisepläne von <a href="https://mensaar.de">Mensaar</a>.\n\n' +
+        "Mit den Buttons unten bekommst du die aktuellen Speisepläne oder wählst im Menü einen Tag. /help zeigt mehr.",
+      "So benutzt du mich:\n" +
+        "• Heute oder eine beliebige Nachricht: Ich schicke dir die aktuellen Speisepläne.\n" +
+        "• Menü: Du wählst einen Tag.\n" +
+        "• /register: Ich schicke dir an Wochentagen um 8 Uhr die Speisepläne. /unregister beendet das.\n" +
+        "• In jedem Chat: Tipp @mensa_test_bot und wähle einen Tag.",
     ]);
     expect(calls[0]?.payload["parse_mode"]).toBe("HTML");
-    expect(helpMessage("mensa_test_bot")).toContain(
-      "Tipp @mensa_test_bot und wähle einen Tag.",
-    );
   });
 
   it("registers and unregisters the chat", async () => {
@@ -167,7 +166,7 @@ describe("Heute and other messages", () => {
     stubMensaar(MENSAAR_EMPTY);
     const { bot, calls } = setUp();
     await bot.handleUpdate(privateMessage({ text: "Heute" }));
-    expect(calls.map(text)).toEqual([NO_MEAL_PLANS_MESSAGE]);
+    expect(calls.map(text)).toEqual([NO_MEAL_PLANS]);
   });
 });
 
@@ -181,7 +180,7 @@ describe("Menü", () => {
         method: "sendMessage",
         payload: {
           chat_id: USER_ID,
-          text: CHOOSE_DAY_MESSAGE,
+          text: "Wähle einen Tag.",
           reply_markup: {
             inline_keyboard: [
               ["Fr, 11.12. (heute)", "2026-12-11"],
@@ -203,7 +202,7 @@ describe("Menü", () => {
     stubMensaar(MENSAAR_EMPTY);
     const { bot, calls } = setUp();
     await bot.handleUpdate(privateMessage({ text: "Menü" }));
-    expect(calls.map(text)).toEqual([NO_MEAL_PLANS_MESSAGE]);
+    expect(calls.map(text)).toEqual([NO_MEAL_PLANS]);
   });
 
   it("sends the meal plan message for a chosen day, regardless of opening hours", async () => {
@@ -227,13 +226,19 @@ describe("Menü", () => {
   it("says that there are no meal plans for a day without any", async () => {
     const { bot, calls } = setUp();
     await bot.handleUpdate(callbackQuery("day:2026-12-12"));
-    expect(calls.slice(1).map(text)).toEqual([NO_MEAL_PLANS_MESSAGE]);
+    expect(calls.slice(1).map(text)).toEqual([NO_MEAL_PLANS]);
   });
 
   it("only answers taps on unknown buttons", async () => {
     const { bot, calls } = setUp();
-    await bot.handleUpdate(callbackQuery("something"));
-    expect(calls.map(({ method }) => method)).toEqual(["answerCallbackQuery"]);
+    for (const data of ["something", "xday:2026-12-07", "day:2026-12-07x"]) {
+      await bot.handleUpdate(callbackQuery(data));
+    }
+    expect(calls.map(({ method }) => method)).toEqual([
+      "answerCallbackQuery",
+      "answerCallbackQuery",
+      "answerCallbackQuery",
+    ]);
   });
 });
 
@@ -268,12 +273,13 @@ describe("inline queries", () => {
     stubMensaar(MENSAAR_EMPTY);
     const { bot, calls } = setUp();
     await bot.handleUpdate(inlineQuery());
+    expect(calls[0]?.payload["cache_time"]).toBe(0);
     expect(calls[0]?.payload["results"]).toEqual([
       {
         type: "article",
         id: "none",
-        title: NO_MEAL_PLANS_MESSAGE,
-        input_message_content: { message_text: NO_MEAL_PLANS_MESSAGE },
+        title: NO_MEAL_PLANS,
+        input_message_content: { message_text: NO_MEAL_PLANS },
       },
     ]);
   });
@@ -309,17 +315,14 @@ describe("Mensaar not reachable", () => {
     await bot.handleUpdate(inlineQuery());
     expect(
       calls.filter(({ method }) => method === "sendMessage").map(text),
-    ).toEqual([
-      MENSAAR_UNAVAILABLE_MESSAGE,
-      MENSAAR_UNAVAILABLE_MESSAGE,
-      MENSAAR_UNAVAILABLE_MESSAGE,
-    ]);
+    ).toEqual([MENSAAR_UNAVAILABLE, MENSAAR_UNAVAILABLE, MENSAAR_UNAVAILABLE]);
+    expect(calls.at(-1)?.payload["cache_time"]).toBe(0);
     expect(calls.at(-1)?.payload["results"]).toEqual([
       {
         type: "article",
         id: "none",
-        title: MENSAAR_UNAVAILABLE_MESSAGE,
-        input_message_content: { message_text: MENSAAR_UNAVAILABLE_MESSAGE },
+        title: MENSAAR_UNAVAILABLE,
+        input_message_content: { message_text: MENSAAR_UNAVAILABLE },
       },
     ]);
     expect(log).toHaveBeenCalledTimes(4);

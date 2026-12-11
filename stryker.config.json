@@ -1,5 +1,6 @@
 {
   "testRunner": "vitest",
+  "vitest": { "pool": "forks" },
   "checkers": ["typescript"],
   "tsconfigFile": "tsconfig.json",
   "mutate": ["src/**/*.ts", "!src/**/*.test.ts"],

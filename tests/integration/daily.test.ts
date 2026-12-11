@@ -1,4 +1,4 @@
-import { Api } from "grammy/web";
+import { Api, GrammyError } from "grammy/web";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 
 import { KEYBOARD } from "../../src/bot.ts";
@@ -157,7 +157,11 @@ it("unregisters chats that blocked the bot and logs other errors", async () => {
   await handleCron(api, chats, WINTER);
   expect(calls).toHaveLength(3);
   expect([...chats.data.keys()]).toEqual(["2", "3"]);
-  expect(log).toHaveBeenCalledOnce();
+  expect(log).toHaveBeenCalledExactlyOnceWith(
+    "could not send the daily meal plans to",
+    "2",
+    expect.any(GrammyError),
+  );
 });
 
 it("continues with the next chat if unregistering a chat fails", async () => {

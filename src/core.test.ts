@@ -215,6 +215,17 @@ describe("availableDays", () => {
       ],
     );
   });
+
+  it("sorts the days of all canteens", () => {
+    const result = plans({
+      sb: { days: [day("2026-12-09", [])] },
+      b4r1sta: { days: [day("2026-12-08", [])] },
+    });
+    expect(availableDays(result, Date.parse("2026-12-08T09:00:00Z"))).toEqual([
+      { date: "2026-12-08", label: "Di, 08.12. (heute)" },
+      { date: "2026-12-09", label: "Mi, 09.12. (morgen)" },
+    ]);
+  });
 });
 
 describe("dayStates", () => {
@@ -282,8 +293,9 @@ describe("currentDay", () => {
 
 describe("mealPlanMessage", () => {
   it("shows the counters of the Mensa and lunch and dinner of the others", () => {
+    // Starts at 15:00, so it is dinner.
     const dinner = counter({ meals: [meal("Mac&Cheese", "4,10")] }, [
-      "16:00",
+      "15:00",
       "18:30",
     ]);
     const lunch = counter({
