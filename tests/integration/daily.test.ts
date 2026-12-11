@@ -159,3 +159,25 @@ it("unregisters chats that blocked the bot and logs other errors", async () => {
   expect([...chats.data.keys()]).toEqual(["2", "3"]);
   expect(log).toHaveBeenCalledOnce();
 });
+
+it("continues with the next chat if unregistering a chat fails", async () => {
+  const log = vi.spyOn(console, "error").mockImplementation(() => undefined);
+  const { api, calls, chats } = setUp(["1", "2"], ({ payload }) =>
+    payload["chat_id"] === "1"
+      ? {
+          ok: false,
+          error_code: 403,
+          description: "Forbidden: bot was blocked by the user",
+        }
+      : { ok: true, result: true },
+  );
+  const error = new Error("KV is not available");
+  vi.spyOn(chats, "delete").mockRejectedValue(error);
+  await handleCron(api, chats, WINTER);
+  expect(calls.map(({ payload }) => payload["chat_id"])).toEqual(["1", "2"]);
+  expect(log).toHaveBeenCalledExactlyOnceWith(
+    "could not unregister",
+    "1",
+    error,
+  );
+});

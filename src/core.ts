@@ -30,8 +30,11 @@ export const CANTEENS: readonly Canteen[] = [
 /** Opening hours of a counter for which Mensaar sends none (docs/spec/meal-plan-message.md). */
 const DEFAULT_OPENING_HOURS = { start: "11:30", end: "18:00" };
 
-/** A timestamp of Mensaar like `2026-12-07T00:00:00.000Z`. */
-const Timestamp = z.string().regex(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/);
+/**
+ * A timestamp of Mensaar like `2026-12-07T00:00:00.000Z`. zod checks that the day and the time
+ * exist, so the 32nd of December or 24:30 are not a meal plan.
+ */
+const Timestamp = z.iso.datetime();
 
 /** The date of a timestamp, like `2026-12-07`. */
 const DateOfTimestamp = Timestamp.transform((timestamp) =>
@@ -50,7 +53,7 @@ const TimeOfTimestamp = Timestamp.transform((timestamp) =>
 const Meal = z
   .object({
     name: z.string(),
-    prices: z.object({ s: z.string() }).optional(),
+    prices: z.object({ s: z.string().optional() }).optional(),
     components: z.array(z.object({ name: z.string() })),
   })
   .transform(({ name, prices, components }) => ({
@@ -251,7 +254,7 @@ function sections(canteen: Canteen, day: DayPlan): RichText[] {
     ["Abendessen", day.counters.filter((counter) => !isLunch(counter))],
   ];
   return groups
-    .filter(([, counters]) => counters.length > 0)
+    .filter(([, counters]) => counters.some(({ meals }) => meals.length > 0))
     .map(([title, counters]) => section(title, counters));
 }
 

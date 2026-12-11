@@ -16,9 +16,8 @@ After deploying, a setup script runs once and sets:
 - the webhook (`setWebhook`),
 - the [commands](private-chat.md#commands) (`setMyCommands`) for private chats,
 - the description shown in an empty chat (`setMyDescription`),
-- the short description shown on the bot's profile (`setMyShortDescription`).
-
-Inline mode is enabled once by hand with @BotFather (`/setinline`).
+- the short description shown on the bot's profile (`setMyShortDescription`),
+- inline mode with the placeholder `Tag wählen` (`setMySettings`).
 
 ## Descriptions
 

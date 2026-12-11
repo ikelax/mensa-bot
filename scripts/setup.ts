@@ -1,4 +1,5 @@
-// Sets the webhook, commands and descriptions once after deploying (docs/spec/setup.md).
+// Sets the webhook, commands, descriptions and inline mode once after deploying
+// (docs/spec/setup.md).
 // Run with `npm run setup` (test bot, loads .dev.vars) or `npm run setup:prod` (production bot,
 // loads .prod.vars).
 import { Api } from "grammy/web";
@@ -12,6 +13,9 @@ const DESCRIPTION =
 const SHORT_DESCRIPTION =
   "Speisepläne der Mensen an der Universität des Saarlandes";
 
+/** Placeholder in the input field after the bot's username in inline mode. */
+const INLINE_QUERY_PLACEHOLDER = "Tag wählen";
+
 /** Command menu of private chats. */
 const COMMANDS: BotCommand[] = [
   { command: "start", description: "Bot starten" },
@@ -23,7 +27,7 @@ const COMMANDS: BotCommand[] = [
   { command: "unregister", description: "Keine Speisepläne mehr bekommen" },
 ];
 
-/** Sets the webhook, the command menu and the descriptions. */
+/** Sets the webhook, the command menu, the descriptions and inline mode. */
 async function setUpTelegram(
   api: Api,
   config: { webhookUrl: string; webhookSecret: string },
@@ -35,6 +39,10 @@ async function setUpTelegram(
   await api.setMyCommands(COMMANDS, { scope: { type: "all_private_chats" } });
   await api.setMyDescription(DESCRIPTION);
   await api.setMyShortDescription(SHORT_DESCRIPTION);
+  await api.setMySettings({
+    supports_inline_queries: true,
+    inline_query_placeholder: INLINE_QUERY_PLACEHOLDER,
+  });
 }
 
 // Widened because the generated Worker types declare the secrets as always set.

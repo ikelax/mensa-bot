@@ -25,9 +25,6 @@ To create a bot, open [@BotFather](https://t.me/BotFather) in Telegram, send `/n
 name and a username (it must end in `bot`) and copy the token. More in the
 [Telegram docs](https://core.telegram.org/bots/features#creating-a-new-bot).
 
-Enable inline mode for each bot: send `/setinline` to @BotFather, choose the bot and enter a
-placeholder (e.g. `Tag wählen`). The Bot API can't do this.
-
 Generate a webhook secret for each bot with
 
 ```sh
@@ -70,8 +67,8 @@ URL. Put it into `WEBHOOK_URL` in `.prod.vars`, then run once:
 npm run setup:prod
 ```
 
-This sets the webhook, the command menu and the bot's descriptions. Run it again only when one
-of them changes (e.g. a new `WEBHOOK_SECRET` or a changed description).
+This sets the webhook, the command menu, the bot's descriptions and inline mode. Run it again only
+when one of them changes (e.g. a new `WEBHOOK_SECRET` or a changed description).
 
 The daily meal plans are sent by Cron Triggers (`triggers` in `wrangler.jsonc`), which
 `npm run deploy` sets up as well.

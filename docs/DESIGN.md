@@ -45,12 +45,12 @@ The cases that deviate from the normal one all live in the core:
 
 ## Imperative shell
 
-| Module           | Does                                                                                                       |
-| ---------------- | ---------------------------------------------------------------------------------------------------------- |
-| `src/index.ts`   | Worker entry: passes webhook requests to the bot and Cron Triggers to `src/daily.ts`; one bot per isolate  |
-| `src/mensaar.ts` | fetches `getMenu` for the three canteens with a timeout, passes the responses to `parseDays`, logs errors  |
-| `src/bot.ts`     | grammY handlers: reads the update and the clock, fetches, calls the core, replies                          |
-| `src/daily.ts`   | Cron Triggers: asks the core whether to send, fetches, sends to each registered chat, unregisters on `403` |
+| Module           | Does                                                                                                             |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `src/index.ts`   | Worker entry: passes webhook requests to a new bot and Cron Triggers to `src/daily.ts`; `getMe` once per isolate |
+| `src/mensaar.ts` | fetches `getMenu` for the three canteens with a timeout, passes the responses to `parseDays`, logs errors        |
+| `src/bot.ts`     | grammY handlers: reads the update and the clock, fetches, calls the core, replies                                |
+| `src/daily.ts`   | Cron Triggers: asks the core whether to send, fetches, sends to each registered chat, unregisters on `403`       |
 
 | Entry point                | Shell                                 | Core                                                                                      |
 | -------------------------- | ------------------------------------- | ----------------------------------------------------------------------------------------- |

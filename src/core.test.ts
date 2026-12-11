@@ -89,7 +89,19 @@ describe("parseDays", () => {
             description: "",
             meals: [],
           },
-          counter({ meals: [meal("Suppe")], openingHours: undefined }),
+          counter({
+            meals: [
+              meal("Suppe"),
+              // Prices for staff and guests, but none for students.
+              {
+                name: "Wrap",
+                prices: { m: "5,25", g: "5,95" },
+                components: [],
+              },
+              meal("Bratwurst", "3,10"),
+            ],
+            openingHours: undefined,
+          }),
         ]),
       ],
     });
@@ -105,7 +117,11 @@ describe("parseDays", () => {
               description: "",
               openingHours: { start: "11:30", end: "18:00" },
               hasOpeningHours: false,
-              meals: [{ name: "Suppe", price: "???", components: [] }],
+              meals: [
+                { name: "Suppe", price: "???", components: [] },
+                { name: "Wrap", price: "???", components: [] },
+                { name: "Bratwurst", price: "3,10", components: [] },
+              ],
             },
           ],
         },
@@ -121,6 +137,20 @@ describe("parseDays", () => {
     [
       "a meal without a name",
       { days: [day("2026-12-07", [counter({ meals: [{ components: [] }] })])] },
+    ],
+    [
+      "an impossible date",
+      { days: [day("2026-12-32", [counter({ meals: [meal("Suppe")] })])] },
+    ],
+    [
+      "opening hours with an impossible time",
+      {
+        days: [
+          day("2026-12-07", [
+            counter({ meals: [meal("Suppe")] }, ["11:30", "24:30"]),
+          ]),
+        ],
+      },
     ],
     [
       "opening hours without a time",
@@ -279,8 +309,19 @@ describe("mealPlanMessage", () => {
           ]),
         ],
       },
-      b4r1sta: { days: [day("2026-12-07", [dinner, lunch])] },
-      mensagarten: { days: [day("2026-12-07", [lunch])] },
+      // Another lunch counter without meals: lunch still has meals.
+      b4r1sta: {
+        days: [day("2026-12-07", [dinner, lunch, counter({ meals: [] })])],
+      },
+      // A dinner counter without meals: its group is left out.
+      mensagarten: {
+        days: [
+          day("2026-12-07", [
+            lunch,
+            counter({ meals: [] }, ["16:00", "18:30"]),
+          ]),
+        ],
+      },
     });
     const states = dayStates(result, "2026-12-07");
     expect(toText(mealPlanMessage("2026-12-07", "2026-12-07", states))).toBe(

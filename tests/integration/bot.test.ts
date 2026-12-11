@@ -68,6 +68,17 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
+describe("keyboard", () => {
+  it("is persistent with Heute and Menü in one row", async () => {
+    const { bot, calls } = setUp();
+    await bot.handleUpdate(privateMessage(command("/start")));
+    expect(calls[0]?.payload["reply_markup"]).toMatchObject({
+      keyboard: [[{ text: "Heute" }, { text: "Menü" }]],
+      is_persistent: true,
+    });
+  });
+});
+
 describe("commands", () => {
   it("replies to /start and /help", async () => {
     const { bot, calls } = setUp();
@@ -97,6 +108,22 @@ describe("commands", () => {
       REGISTER_MESSAGES.unregistered,
       REGISTER_MESSAGES.notRegistered,
     ]);
+  });
+
+  // Workers KV can read a stale value for a while after a change elsewhere.
+  it("registers the chat even if KV still reads it as registered", async () => {
+    const { bot, chats } = setUp();
+    vi.spyOn(chats, "get").mockResolvedValue("");
+    await bot.handleUpdate(privateMessage(command("/register")));
+    expect([...chats.data]).toEqual([[String(USER_ID), ""]]);
+  });
+
+  it("unregisters the chat even if KV still reads it as not registered", async () => {
+    const { bot, chats } = setUp();
+    chats.data.set(String(USER_ID), "");
+    vi.spyOn(chats, "get").mockResolvedValue(null);
+    await bot.handleUpdate(privateMessage(command("/unregister")));
+    expect(chats.data.size).toBe(0);
   });
 });
 

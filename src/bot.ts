@@ -146,34 +146,44 @@ async function answerInlineQuery(ctx: Context): Promise<void> {
   );
 }
 
-/** `/register`: adds the chat's key to `chats` (docs/spec/daily-meal-plans.md). */
+/**
+ * `/register`: adds the chat's key to `chats` (docs/spec/daily-meal-plans.md). It writes the key
+ * even if it reads it as present, since KV can read a stale value.
+ */
 async function register(
   ctx: Context,
   chats: KVNamespace,
   chatId: number,
 ): Promise<void> {
   const key = String(chatId);
-  if ((await chats.get(key)) !== null) {
-    await reply(ctx, REGISTER_MESSAGES.alreadyRegistered);
-    return;
-  }
+  const registered = (await chats.get(key)) !== null;
   await chats.put(key, "");
-  await reply(ctx, REGISTER_MESSAGES.registered);
+  await reply(
+    ctx,
+    registered
+      ? REGISTER_MESSAGES.alreadyRegistered
+      : REGISTER_MESSAGES.registered,
+  );
 }
 
-/** `/unregister`: deletes the chat's key from `chats`. */
+/**
+ * `/unregister`: deletes the chat's key from `chats`. It deletes the key even if it reads it as
+ * missing, since KV can read a stale value.
+ */
 async function unregister(
   ctx: Context,
   chats: KVNamespace,
   chatId: number,
 ): Promise<void> {
   const key = String(chatId);
-  if ((await chats.get(key)) === null) {
-    await reply(ctx, REGISTER_MESSAGES.notRegistered);
-    return;
-  }
+  const registered = (await chats.get(key)) !== null;
   await chats.delete(key);
-  await reply(ctx, REGISTER_MESSAGES.unregistered);
+  await reply(
+    ctx,
+    registered
+      ? REGISTER_MESSAGES.unregistered
+      : REGISTER_MESSAGES.notRegistered,
+  );
 }
 
 /**

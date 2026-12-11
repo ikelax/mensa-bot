@@ -52,7 +52,11 @@ export async function handleCron(
     } catch (error) {
       // 403: the user blocked the bot or deleted their account.
       if (error instanceof GrammyError && error.error_code === 403) {
-        await chats.delete(id);
+        try {
+          await chats.delete(id);
+        } catch (deleteError) {
+          console.error("could not unregister", id, deleteError);
+        }
       } else {
         console.error("could not send the daily meal plans to", id, error);
       }
