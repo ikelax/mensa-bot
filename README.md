@@ -84,6 +84,7 @@ The daily meal plans are sent by Cron Triggers (`triggers` in `wrangler.jsonc`),
 | Format (check)         | `npm run format` (`npm run format:check`)               |
 | Tests (with coverage)  | `npm test` (`npm run test:coverage`)                    |
 | Mutation testing       | `npm run test:mutation` (report in `reports/mutation/`) |
+| Mutation testing (all) | `npm run test:mutation:force` (after config changes)    |
 
 `npm run dev` serves the Worker locally with the values from `.dev.vars`. To try it with
 Telegram, see [Local testing](#local-testing); tests need neither Telegram nor Mensaar. They use

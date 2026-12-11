@@ -26,7 +26,8 @@
     "format:check": "prettier --check .",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
-    "test:mutation": "stryker run"
+    "test:mutation": "stryker run",
+    "test:mutation:force": "stryker run --force"
   },
   "dependencies": {
     "@date-fns/tz": "^1.5.0",

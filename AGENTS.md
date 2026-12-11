@@ -51,6 +51,7 @@ them. When you tell the user about one, name the source and quote it.
 | Single test file               | `npm test -- path/to/file.test.ts`                             |
 | Coverage                       | `npm run test:coverage`                                        |
 | Mutation testing               | `npm run test:mutation` (`stryker run`)                        |
+| Mutation testing (all)         | `npm run test:mutation:force` (`stryker run --force`)          |
 | Audit runtime dependencies     | `npm audit --omit=dev`                                         |
 
 ## Workflow
