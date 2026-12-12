@@ -59,4 +59,4 @@ The commands are registered with Telegram in the [setup](setup.md).
   • In jedem Chat: Tipp @[Name des Bots] und wähle einen Tag.
   ```
 
-  `[Name des Bots]` is the bot's username, which the bot gets from `getMe`.
+  `[Name des Bots]` is the bot's username from its info (`BOT_INFO`, the result of `getMe`).

@@ -31,12 +31,25 @@ Generate a webhook secret for each bot with
 openssl rand -hex 32
 ```
 
+Get each bot's info once with `getMe` and put its `result` as one line of JSON, in single quotes,
+into `BOT_INFO` ([ADR 0011](docs/adr/0011-bot-info-from-a-secret.md)):
+
+```sh
+curl "https://api.telegram.org/bot<token>/getMe"
+```
+
+In the JSON, write `'` as `\u0027` and `$` as `\u0024`. Otherwise Wrangler does not read the
+value correctly and the Worker fails on every request.
+
+Get it again whenever the bot's name or username changes.
+
 ## Configuration
 
 | Variable         | Where                                      | Purpose                                                                  |
 | ---------------- | ------------------------------------------ | ------------------------------------------------------------------------ |
 | `BOT_TOKEN`      | `.prod.vars`, `.dev.vars`                  | Bot token from @BotFather                                                |
 | `WEBHOOK_SECRET` | `.prod.vars`, `.dev.vars`                  | Secret Telegram sends with every update (1-256 chars: `A-Z a-z 0-9 _ -`) |
+| `BOT_INFO`       | `.prod.vars`, `.dev.vars`                  | The bot's info, the `result` of `getMe` as JSON (see [Bots](#bots))      |
 | `WEBHOOK_URL`    | `.prod.vars`, `.dev.vars` (only for setup) | URL Telegram sends updates to                                            |
 
 - `.prod.vars`: the production bot. The Worker URL as `WEBHOOK_URL`. Copy from
@@ -51,8 +64,8 @@ creates it on the first deployment; locally, `npm run dev` simulates it.
 
 ## Deployment
 
-Fill in `.prod.vars` with the production bot's token and webhook secret; `WEBHOOK_URL` can stay
-a placeholder for the first deployment. Then:
+Fill in `.prod.vars` with the production bot's token, webhook secret and info; `WEBHOOK_URL` can
+stay a placeholder for the first deployment. Then:
 
 ```sh
 npm install

@@ -19,3 +19,8 @@ interface ScheduledController {
   readonly scheduledTime: number;
   readonly cron: string;
 }
+
+/** The context of a Worker invocation, reduced to the method the Worker uses. */
+interface ExecutionContext {
+  waitUntil(promise: Promise<unknown>): void;
+}

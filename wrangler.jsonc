@@ -5,7 +5,7 @@
   "compatibility_date": "2026-12-01",
   // Keeps console output (e.g. errors from the bot's error boundary) in Workers Logs.
   "observability": { "enabled": true },
-  "secrets": { "required": ["BOT_TOKEN", "WEBHOOK_SECRET"] },
+  "secrets": { "required": ["BOT_TOKEN", "WEBHOOK_SECRET", "BOT_INFO"] },
   // Registered chats, one key per chat ID (ADR 0003). Wrangler creates the namespace on the first deploy.
   "kv_namespaces": [{ "binding": "CHATS" }],
   // 08:00 in Europe/Berlin in summer time and in winter time (ADR 0003). Keep in sync with CRONS

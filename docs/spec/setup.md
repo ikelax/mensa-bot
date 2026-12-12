@@ -5,9 +5,7 @@ The bot runs on Cloudflare Workers and receives updates via a webhook.
 ## Acceptance criteria
 
 - **Given** a request without the correct secret token (`X-Telegram-Bot-Api-Secret-Token`),
-  **when** it reaches the Worker, **then** it is rejected with `401`. Exception: if the bot
-  cannot be initialized on a cold start (`getMe` fails), such a request fails with an error
-  instead. It is not handled in either case.
+  **when** it reaches the Worker, **then** it is rejected with `401` and not handled.
 
 ## Setup script
 

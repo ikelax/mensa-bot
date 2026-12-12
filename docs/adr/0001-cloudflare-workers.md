@@ -17,8 +17,9 @@ to maintain.
   bindings may keep the isolate, and a bot kept from an earlier request would still use the old
   values (Cloudflare,
   [Making changes to bindings](https://developers.cloudflare.com/workers/runtime-apis/bindings/#making-changes-to-bindings)).
-  `getMe`'s result is kept per token for the isolate's lifetime, so `getMe` runs once per isolate
-  and token instead of once per update.
+  `getMe`'s result is kept per token for the isolate's lifetime, so `getMe` usually runs once per
+  isolate and token instead of once per update. Requests that overlap while no result for the
+  token is kept yet each call `getMe`.
 - Workers have no startup step, so `setWebhook`, `setMyCommands`, `setMyDescription` and
   `setMyShortDescription` are called by a one-off script (`npm run setup:prod`) after deploying.
 - Secrets (`BOT_TOKEN`, `WEBHOOK_SECRET`) are Worker secrets, listed in `secrets.required` in
