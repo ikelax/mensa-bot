@@ -117,8 +117,9 @@ The bot is small; keep the code small too.
   `bot.errorBoundary(handler)` that logs the error with `console.error` (visible in Workers logs).
 - The `scheduled` handler sends with `bot.api`. It logs an error for one chat and continues with
   the next (docs/spec/daily-meal-plans.md).
-- Create the bot once per isolate (module-level cache), so `getMe` runs once and not on every
-  update.
+- Create a new bot for each request, so it uses the current bindings. Keep `getMe`'s result per
+  token for the isolate's lifetime (module-level cache), so `getMe` runs once per isolate and
+  token and not on every update.
 - Configuration and the KV namespace come from the Worker's `env` binding, typed by
   `wrangler types`. The production bot's values are in `.prod.vars`: `npm run deploy` uploads
   them as Worker secrets and `npm run setup:prod` sets the webhook with them. Locally, a separate

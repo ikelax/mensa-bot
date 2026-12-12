@@ -82,7 +82,7 @@ it("passes updates with the correct secret token to the bot", async () => {
   const worker = await coldWorker();
   const response = await worker.fetch(update("secret"), env);
   expect(response.status).toBe(200);
-  // A second update in the same isolate reuses the bot, so `getMe` runs only once.
+  // A second update in the same isolate reuses `getMe`'s result, so `getMe` runs only once.
   expect((await worker.fetch(update("secret"), env)).status).toBe(200);
   expect(methods()).toEqual(["getMe", "sendRichMessage", "sendRichMessage"]);
 });
