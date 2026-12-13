@@ -47,12 +47,12 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
-/** A morning within the recorded meal plans, so `Heute` gets a meal plan message. */
+/** A morning within the recorded meal plans, so `Aktuell` gets a meal plan message. */
 const MORNING = new Date("2026-12-07T09:00:00Z");
 
 function update(
   secret: string,
-  fields: Partial<Message> = { text: "Heute" },
+  fields: Partial<Message> = { text: "Aktuell" },
 ): Request {
   return new Request("https://mensa.example.com", {
     method: "POST",

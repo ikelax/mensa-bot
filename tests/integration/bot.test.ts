@@ -66,11 +66,11 @@ afterEach(() => {
 });
 
 describe("keyboard", () => {
-  it("is persistent with Heute and Menü in one row", async () => {
+  it("is persistent with Aktuell and Menü in one row", async () => {
     const { bot, calls } = setUp();
     await bot.handleUpdate(privateMessage(command("/start")));
     expect(calls[0]?.payload["reply_markup"]).toMatchObject({
-      keyboard: [[{ text: "Heute" }, { text: "Menü" }]],
+      keyboard: [[{ text: "Aktuell" }, { text: "Menü" }]],
       is_persistent: true,
     });
   });
@@ -85,7 +85,7 @@ describe("commands", () => {
       'Hallo! Schick mir eine beliebige Nachricht und ich schicke dir die aktuellen Speisepläne von <a href="https://mensaar.de">Mensaar</a>.\n\n' +
         "Mit den Buttons unten bekommst du die aktuellen Speisepläne oder wählst im Menü einen Tag. /help zeigt mehr.",
       "So benutzt du mich:\n" +
-        "• Heute oder eine beliebige Nachricht: Ich schicke dir die aktuellen Speisepläne.\n" +
+        "• Aktuell oder eine beliebige Nachricht: Ich schicke dir die aktuellen Speisepläne.\n" +
         "• Menü: Du wählst einen Tag.\n" +
         "• /register: Ich schicke dir an Wochentagen um 8 Uhr die Speisepläne. /unregister beendet das.\n" +
         "• In jedem Chat: Tipp @mensa_test_bot und wähle einen Tag.",
@@ -126,10 +126,10 @@ describe("commands", () => {
   });
 });
 
-describe("Heute and other messages", () => {
+describe("Aktuell and other messages", () => {
   it("send the meal plan message for the current day", async () => {
     const { bot, calls } = setUp();
-    await bot.handleUpdate(privateMessage({ text: "Heute" }));
+    await bot.handleUpdate(privateMessage({ text: "Aktuell" }));
     await bot.handleUpdate(privateMessage({ text: "Hallo" }));
     await bot.handleUpdate(privateMessage(command("/t")));
     const expected = [
@@ -144,7 +144,7 @@ describe("Heute and other messages", () => {
   it("mention canteens that have closed for today", async () => {
     setTime("2026-12-07T14:00:00Z");
     const { bot, calls } = setUp();
-    await bot.handleUpdate(privateMessage({ text: "Heute" }));
+    await bot.handleUpdate(privateMessage({ text: "Aktuell" }));
     expect(calls.map(richOutline)).toEqual([
       [
         "### Mo, 07.12. (heute)",
@@ -158,14 +158,14 @@ describe("Heute and other messages", () => {
   it("send the next day once all canteens have closed", async () => {
     setTime("2026-12-07T18:00:00Z");
     const { bot, calls } = setUp();
-    await bot.handleUpdate(privateMessage({ text: "Heute" }));
+    await bot.handleUpdate(privateMessage({ text: "Aktuell" }));
     expect(calls.map(richOutline)[0]?.[0]).toBe("### Di, 08.12. (morgen)");
   });
 
   it("say that there are no meal plans if all canteens are closed", async () => {
     stubMensaar(MENSAAR_EMPTY);
     const { bot, calls } = setUp();
-    await bot.handleUpdate(privateMessage({ text: "Heute" }));
+    await bot.handleUpdate(privateMessage({ text: "Aktuell" }));
     expect(calls.map(text)).toEqual([NO_MEAL_PLANS]);
   });
 });
@@ -309,7 +309,7 @@ describe("Mensaar not reachable", () => {
     );
     const log = vi.spyOn(console, "error").mockImplementation(() => undefined);
     const { bot, calls } = setUp();
-    await bot.handleUpdate(privateMessage({ text: "Heute" }));
+    await bot.handleUpdate(privateMessage({ text: "Aktuell" }));
     await bot.handleUpdate(privateMessage({ text: "Menü" }));
     await bot.handleUpdate(callbackQuery("day:2026-12-08"));
     await bot.handleUpdate(inlineQuery());

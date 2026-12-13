@@ -9,14 +9,14 @@ stored data, ignored input and errors. The bot speaks German: every text it send
 Each feature has its own spec of at most one page, with its acceptance criteria as
 Given/When/Then.
 
-| Spec                                           | Covers                                                   |
-| ---------------------------------------------- | -------------------------------------------------------- |
-| [Meal plan message](spec/meal-plan-message.md) | The message with the meal plans of all canteens on a day |
-| [Private chat](spec/private-chat.md)           | Keyboard, `Heute`, other messages, `/start` and `/help`  |
-| [Menu](spec/menu.md)                           | `Menü` and choosing a day                                |
-| [Daily meal plans](spec/daily-meal-plans.md)   | `/register`, `/unregister` and the meal plans at 08:00   |
-| [Inline queries](spec/inline-queries.md)       | Meal plans in every chat                                 |
-| [Setup](spec/setup.md)                         | Webhook, setup script and descriptions                   |
+| Spec                                           | Covers                                                    |
+| ---------------------------------------------- | --------------------------------------------------------- |
+| [Meal plan message](spec/meal-plan-message.md) | The message with the meal plans of all canteens on a day  |
+| [Private chat](spec/private-chat.md)           | Keyboard, `Aktuell`, other messages, `/start` and `/help` |
+| [Menu](spec/menu.md)                           | `Menü` and choosing a day                                 |
+| [Daily meal plans](spec/daily-meal-plans.md)   | `/register`, `/unregister` and the meal plans at 08:00    |
+| [Inline queries](spec/inline-queries.md)       | Meal plans in every chat                                  |
+| [Setup](spec/setup.md)                         | Webhook, setup script and descriptions                    |
 
 ## Canteens
 

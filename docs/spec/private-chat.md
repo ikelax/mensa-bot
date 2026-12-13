@@ -20,22 +20,22 @@ The commands are registered with Telegram in the [setup](setup.md).
 ### Keyboard
 
 - **Given** a private chat, **when** the bot replies with anything but the menu message,
-  **then** the reply carries a persistent reply keyboard with the buttons `Heute` and `Menü` in
+  **then** the reply carries a persistent reply keyboard with the buttons `Aktuell` and `Menü` in
   one row.
 
-### Heute
+### Aktuell
 
-- **Given** there is a current day, **when** the user sends `Heute`, **then** the bot sends the
+- **Given** there is a current day, **when** the user sends `Aktuell`, **then** the bot sends the
   [meal plan message](meal-plan-message.md) for the current day.
 - **Given** the current day is today and a canteen has closed for today, **when** the user sends
-  `Heute`, **then** that canteen is only mentioned in bold: `<name> hat bereits geschlossen`.
-- **Given** there is no current day, **when** the user sends `Heute`, **then** the bot sends
+  `Aktuell`, **then** that canteen is only mentioned in bold: `<name> hat bereits geschlossen`.
+- **Given** there is no current day, **when** the user sends `Aktuell`, **then** the bot sends
   `Zurzeit gibt es keine Speisepläne.`
 
 ### Other messages
 
 - **Given** a private chat, **when** the user sends any other message (text, sticker, an unknown
-  command, …), **then** the bot does the same as for `Heute`.
+  command, …), **then** the bot does the same as for `Aktuell`.
 
 ### `/start` and `/help`
 
@@ -53,7 +53,7 @@ The commands are registered with Telegram in the [setup](setup.md).
 
   ```
   So benutzt du mich:
-  • Heute oder eine beliebige Nachricht: Ich schicke dir die aktuellen Speisepläne.
+  • Aktuell oder eine beliebige Nachricht: Ich schicke dir die aktuellen Speisepläne.
   • Menü: Du wählst einen Tag.
   • /register: Ich schicke dir an Wochentagen um 8 Uhr die Speisepläne. /unregister beendet das.
   • In jedem Chat: Tipp @[Name des Bots] und wähle einen Tag.

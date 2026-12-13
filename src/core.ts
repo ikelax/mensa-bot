@@ -345,7 +345,7 @@ export const START_MESSAGE =
 export function helpMessage(username: string): string {
   return (
     "So benutzt du mich:\n" +
-    "• Heute oder eine beliebige Nachricht: Ich schicke dir die aktuellen Speisepläne.\n" +
+    "• Aktuell oder eine beliebige Nachricht: Ich schicke dir die aktuellen Speisepläne.\n" +
     "• Menü: Du wählst einen Tag.\n" +
     "• /register: Ich schicke dir an Wochentagen um 8 Uhr die Speisepläne. /unregister beendet das.\n" +
     `• In jedem Chat: Tipp @${username} und wähle einen Tag.`

@@ -29,7 +29,7 @@ import { fetchMealPlans } from "./mensaar.ts";
 
 /** Reply keyboard of the private chat (docs/spec/private-chat.md, "Keyboard"). */
 export const KEYBOARD = new Keyboard()
-  .text("Heute")
+  .text("Aktuell")
   .text("Menü")
   .persistent()
   .resized();
@@ -66,7 +66,7 @@ async function fetchMealPlansOrReply(
   return plans;
 }
 
-/** `Heute` and any other message (docs/spec/private-chat.md, "Heute"). */
+/** `Aktuell` and any other message (docs/spec/private-chat.md, "Aktuell"). */
 async function sendCurrentDay(ctx: Context): Promise<void> {
   const plans = await fetchMealPlansOrReply(ctx);
   if (plans === undefined) {
