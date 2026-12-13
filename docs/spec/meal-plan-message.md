@@ -48,12 +48,13 @@ In every criterion, **when** is: the bot sends the meal plan message for a day.
 - **Given** `Mensa/Mensacafe` has a meal plan, **then** it shows its counters as headings.
 - **Given** `Cafe Barista` or `Mensagarten` has a meal plan, **then** it shows no counter headings
   (in the API, they have only one counter for lunch and one for dinner); instead, its meals are
-  grouped under `Mittagessen` and `Abendessen`. A counter whose opening hours start before 15:00
+  grouped under `Mittagessen` and `Abendessen`. A counter with opening hours starting before 15:00
   counts as `Mittagessen`, otherwise as `Abendessen`.
 - **Given** a group of `Cafe Barista` or `Mensagarten` has no meals, **then** it is left out.
 - **Given** Mensaar sends no opening hours for a counter (it should always send them), **then**
-  the counter counts as open from 11:30 to 18:00, and ` (ohne Öffnungszeiten)` is appended to its
-  heading (the counter heading, or `Mittagessen` or `Abendessen`).
+  the counter counts as open from 11:30 to 18:00. At `Mensa/Mensacafe`, ` (ohne Öffnungszeiten)`
+  is appended to its heading; at `Cafe Barista` and `Mensagarten`, its meals are grouped under
+  `Mahlzeit (ohne Öffnungszeiten)`, after `Mittagessen` and `Abendessen`.
 - **Given** a counter with the ID `info`, **then** it is left out.
 - **Given** a meal, **then** its price is the student price (`prices.s`), or `???` if it is
   missing.

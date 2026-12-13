@@ -223,14 +223,8 @@ function bold(text: RichText): RichText {
   return { type: "bold", text };
 }
 
-/**
- * A heading and the meals of `counters` as in the current bot. If Mensaar sent no opening hours
- * for one of them, the heading says so.
- */
-function section(title: string, counters: Counter[]): RichText {
-  const heading = counters.every(({ hasOpeningHours }) => hasOpeningHours)
-    ? title
-    : `${title} (ohne Öffnungszeiten)`;
+/** A heading and the meals of `counters` as in the current bot. */
+function section(heading: string, counters: Counter[]): RichText {
   const meals = counters.flatMap(({ meals }) =>
     meals.map(({ name, price, components }) =>
       [
@@ -244,14 +238,26 @@ function section(title: string, counters: Counter[]): RichText {
 
 function sections(canteen: Canteen, day: DayPlan): RichText[] {
   if (canteen.hasCounters) {
-    return day.counters.map((counter) =>
-      section(`${counter.displayName} - ${counter.description}`, [counter]),
-    );
+    return day.counters.map((counter) => {
+      const heading = `${counter.displayName} - ${counter.description}`;
+      return section(
+        counter.hasOpeningHours ? heading : `${heading} (ohne Öffnungszeiten)`,
+        [counter],
+      );
+    });
   }
+  // Without opening hours, it is unknown whether a counter is for lunch or dinner.
+  const withHours = day.counters.filter(
+    ({ hasOpeningHours }) => hasOpeningHours,
+  );
   const isLunch = ({ openingHours }: Counter) => openingHours.start < DINNER;
   const groups: [string, Counter[]][] = [
-    ["Mittagessen", day.counters.filter(isLunch)],
-    ["Abendessen", day.counters.filter((counter) => !isLunch(counter))],
+    ["Mittagessen", withHours.filter(isLunch)],
+    ["Abendessen", withHours.filter((counter) => !isLunch(counter))],
+    [
+      "Mahlzeit (ohne Öffnungszeiten)",
+      day.counters.filter(({ hasOpeningHours }) => !hasOpeningHours),
+    ],
   ];
   return groups
     .filter(([, counters]) => counters.some(({ meals }) => meals.length > 0))

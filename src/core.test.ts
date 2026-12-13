@@ -371,7 +371,7 @@ Körnerbrötchen
     );
   });
 
-  it("notes missing opening hours next to the heading", () => {
+  it("notes missing opening hours next to the heading or groups their meals separately", () => {
     const result = plans({
       sb: {
         days: [
@@ -390,6 +390,10 @@ Körnerbrötchen
           day("2026-12-07", [
             counter({ meals: [meal("Linsensuppe", "3,30")] }),
             counter({ meals: [meal("Wrap", "4,10")], openingHours: null }),
+            counter({ meals: [meal("Mac&Cheese", "4,10")] }, [
+              "16:00",
+              "18:30",
+            ]),
           ]),
         ],
       },
@@ -406,9 +410,13 @@ Körnerbrötchen
 Picadillo für 3,65€`,
     );
     expect(text).toContain(
-      `**__Mittagessen (ohne Öffnungszeiten)__**
+      `**__Mittagessen__**
 Linsensuppe für 3,30€
 
+**__Abendessen__**
+Mac&Cheese für 4,10€
+
+**__Mahlzeit (ohne Öffnungszeiten)__**
 Wrap für 4,10€`,
     );
   });
