@@ -27,8 +27,6 @@ The commands are registered with Telegram in the [setup](setup.md).
 
 - **Given** there is a current day, **when** the user sends `Aktuell`, **then** the bot sends the
   [meal plan message](meal-plan-message.md) for the current day.
-- **Given** the current day is today and a canteen has closed for today, **when** the user sends
-  `Aktuell`, **then** that canteen is only mentioned in bold: `<name> hat bereits geschlossen`.
 - **Given** there is no current day, **when** the user sends `Aktuell`, **then** the bot sends
   `Zurzeit gibt es keine Speisepläne.`
 

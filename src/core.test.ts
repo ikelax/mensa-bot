@@ -242,8 +242,15 @@ describe("dayStates", () => {
 
   it("is closed for today once the latest end of the opening hours has passed", () => {
     // The Mensa closes at 14:15, Barista serves dinner until 18:30.
-    expect(summary(dayStates(RECORDED, "2026-12-07", "14:15"))).toEqual([
+    const now = { date: "2026-12-07", time: "14:15" };
+    expect(summary(dayStates(RECORDED, "2026-12-07", now))).toEqual([
       ["sb", "closedForToday"],
+      ["b4r1sta", "open"],
+      ["mensagarten", "closed"],
+    ]);
+    // Only today: on another day, the opening hours don't matter.
+    expect(summary(dayStates(RECORDED, "2026-12-08", now))).toEqual([
+      ["sb", "open"],
       ["b4r1sta", "open"],
       ["mensagarten", "closed"],
     ]);
@@ -422,7 +429,10 @@ Wrap für 4,10€`,
   });
 
   it("mentions closed canteens and canteens that have closed for today", () => {
-    const states = dayStates(RECORDED, "2026-12-07", "15:00");
+    const states = dayStates(RECORDED, "2026-12-07", {
+      date: "2026-12-07",
+      time: "15:00",
+    });
     expect(
       outline(mealPlanMessage("2026-12-07", "2026-12-07", states)),
     ).toEqual([

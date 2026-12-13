@@ -43,6 +43,9 @@ In every criterion, **when** is: the bot sends the meal plan message for a day.
   [canteen table](../SPEC.md#canteens).
 - **Given** a canteen is closed on the day, **then** it is only mentioned in bold:
   `<name> ist geschlossen`.
+- **Given** the day is today and a canteen has closed for today, **then** it is only mentioned in
+  bold: `<name> hat bereits geschlossen`. This does not apply in the [menu](menu.md) and the
+  [daily meal plans](daily-meal-plans.md).
 - **Given** all three canteens are closed on the day, **then** the bot sends
   `Zurzeit gibt es keine Speisepläne.` instead.
 - **Given** `Mensa/Mensacafe` has a meal plan, **then** it shows its counters as headings.

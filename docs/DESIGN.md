@@ -26,16 +26,16 @@ At its heart are two functions:
 2. **The message** (`mealPlanMessage`): the meal plan message for a day, built from the three
    states.
 
-| Function                               | Gets                                                                   | Returns                                                                        | Spec                                                   |
-| -------------------------------------- | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------ | ------------------------------------------------------ |
-| `parseDays(response)`                  | a response of Mensaar's `getMenu`                                      | the meal plans of a canteen, or what is invalid                                | SPEC.md (Canteens), meal-plan-message                  |
-| `dayStates(plans, date, time?)`        | the meal plans, a day and, for `Aktuell`, the current time on that day | per canteen: `open` with its meal plan, `closed` or `closedForToday`           | SPEC.md (Terms)                                        |
-| `allClosed(states)`                    | the states of the canteens on a day                                    | whether all canteens are closed on that day                                    | meal-plan-message                                      |
-| `currentDay(plans, now)`               | the meal plans and the current time                                    | the current day with its states, or nothing                                    | SPEC.md (Terms), private-chat (Aktuell)                |
-| `availableDays(plans, now)`            | the meal plans and the current time                                    | the available days with their day labels                                       | SPEC.md (Terms), menu, inline-queries                  |
-| `mealPlanMessage(date, today, states)` | the day, today and the states of the canteens                          | the meal plan message as rich message blocks                                   | meal-plan-message                                      |
-| `sendsDailyMealPlans(cron, time)`      | a Cron Trigger and the time it fired                                   | whether the trigger is the one for the time Germany has, summer or winter time | daily-meal-plans                                       |
-| texts                                  |                                                                        | the bot's texts                                                                | private-chat, menu, daily-meal-plans, SPEC.md (Errors) |
+| Function                               | Gets                                                                                              | Returns                                                                        | Spec                                                   |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ | ------------------------------------------------------ |
+| `parseDays(response)`                  | a response of Mensaar's `getMenu`                                                                 | the meal plans of a canteen, or what is invalid                                | SPEC.md (Canteens), meal-plan-message                  |
+| `dayStates(plans, date, now?)`         | the meal plans, a day and, except in the menu and the daily meal plans, the current date and time | per canteen: `open` with its meal plan, `closed` or `closedForToday`           | SPEC.md (Terms)                                        |
+| `allClosed(states)`                    | the states of the canteens on a day                                                               | whether all canteens are closed on that day                                    | meal-plan-message                                      |
+| `currentDay(plans, now)`               | the meal plans and the current time                                                               | the current day with its states, or nothing                                    | SPEC.md (Terms), private-chat (Aktuell)                |
+| `availableDays(plans, now)`            | the meal plans and the current time                                                               | the available days with their day labels                                       | SPEC.md (Terms), menu, inline-queries                  |
+| `mealPlanMessage(date, today, states)` | the day, today and the states of the canteens                                                     | the meal plan message as rich message blocks                                   | meal-plan-message                                      |
+| `sendsDailyMealPlans(cron, time)`      | a Cron Trigger and the time it fired                                                              | whether the trigger is the one for the time Germany has, summer or winter time | daily-meal-plans                                       |
+| texts                                  |                                                                                                   | the bot's texts                                                                | private-chat, menu, daily-meal-plans, SPEC.md (Errors) |
 
 The cases that deviate from the normal one all live in the core:
 
@@ -56,8 +56,8 @@ The cases that deviate from the normal one all live in the core:
 | ---------------------------- | ------------------------------------- | ----------------------------------------------------------------------------------------- |
 | `Aktuell`, any other message | fetch, reply                          | `currentDay`, then `mealPlanMessage`                                                      |
 | `Menü`                       | fetch, reply with the inline keyboard | `availableDays`                                                                           |
-| a day in the menu            | fetch, reply                          | `dayStates` without the time and `allClosed`, then `mealPlanMessage`                      |
-| inline query                 | fetch, answer                         | `availableDays`, then `mealPlanMessage` for each day                                      |
+| a day in the menu            | fetch, reply                          | `dayStates` without the current time and `allClosed`, then `mealPlanMessage`              |
+| inline query                 | fetch, answer                         | `availableDays`, then `dayStates` and `mealPlanMessage` for each day                      |
 | Cron Trigger                 | fetch, list KV, send, delete on `403` | `sendsDailyMealPlans`, then `dayStates` for today and `allClosed`, then `mealPlanMessage` |
 | `/register`, `/unregister`   | read and write KV, reply              | the texts                                                                                 |
 
@@ -79,7 +79,7 @@ stateDiagram-v2
     state "closed for today" as closedForToday
     [*] --> open: Mensaar has a meal plan for the day
     [*] --> closed: Mensaar has no meal plan for the day
-    open --> closedForToday: Aktuell, the day is today and the latest end of the opening hours has passed
+    open --> closedForToday: not in the menu or the daily meal plans, the day is today and the latest end of the opening hours has passed
     open --> [*]: the meal plan in the message
     closed --> [*]: „‹name› ist geschlossen“
     closedForToday --> [*]: „‹name› hat bereits geschlossen“

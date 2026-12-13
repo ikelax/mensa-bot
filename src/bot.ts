@@ -135,11 +135,15 @@ async function answerInlineQuery(ctx: Context): Promise<void> {
     });
     return;
   }
-  const today = berlinTime(now).date;
+  const current = berlinTime(now);
   await ctx.answerInlineQuery(
     days.map(({ date, label }) =>
       InlineQueryResultBuilder.article(date, label).rich({
-        blocks: mealPlanMessage(date, today, dayStates(plans, date)),
+        blocks: mealPlanMessage(
+          date,
+          current.date,
+          dayStates(plans, date, current),
+        ),
       }),
     ),
     { cache_time: 0 },

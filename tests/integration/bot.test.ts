@@ -141,20 +141,6 @@ describe("Aktuell and other messages", () => {
     expect(calls.map(richOutline)).toEqual([expected, expected, expected]);
   });
 
-  it("mention canteens that have closed for today", async () => {
-    setTime("2026-12-07T14:00:00Z");
-    const { bot, calls } = setUp();
-    await bot.handleUpdate(privateMessage({ text: "Aktuell" }));
-    expect(calls.map(richOutline)).toEqual([
-      [
-        "### Mo, 07.12. (heute)",
-        "**Mensa/Mensacafe hat bereits geschlossen**",
-        "#### Cafe Barista",
-        "**Mensagarten ist geschlossen**",
-      ],
-    ]);
-  });
-
   it("send the next day once all canteens have closed", async () => {
     setTime("2026-12-07T18:00:00Z");
     const { bot, calls } = setUp();
@@ -244,7 +230,8 @@ describe("Menü", () => {
 
 describe("inline queries", () => {
   it("offer the available days with their meal plan messages", async () => {
-    setTime("2026-12-17T09:00:00Z");
+    // 14:05 in Germany: Cafe Barista has closed for today, the Mensa closes at 14:15.
+    setTime("2026-12-17T13:05:00Z");
     const { bot, calls } = setUp();
     await bot.handleUpdate(inlineQuery());
     expect(calls.map(({ method }) => method)).toEqual(["answerInlineQuery"]);
@@ -261,11 +248,29 @@ describe("inline queries", () => {
       payload.results.map(({ id, title, input_message_content }) => [
         id,
         title,
-        outline(input_message_content.rich_message.blocks)[0],
+        outline(input_message_content.rich_message.blocks),
       ]),
     ).toEqual([
-      ["2026-12-17", "Do, 17.12. (heute)", "### Do, 17.12. (heute)"],
-      ["2026-12-18", "Fr, 18.12. (morgen)", "### Fr, 18.12. (morgen)"],
+      [
+        "2026-12-17",
+        "Do, 17.12. (heute)",
+        [
+          "### Do, 17.12. (heute)",
+          "#### Mensa/Mensacafe",
+          "**Cafe Barista hat bereits geschlossen**",
+          "**Mensagarten ist geschlossen**",
+        ],
+      ],
+      [
+        "2026-12-18",
+        "Fr, 18.12. (morgen)",
+        [
+          "### Fr, 18.12. (morgen)",
+          "#### Mensa/Mensacafe",
+          "#### Cafe Barista",
+          "**Mensagarten ist geschlossen**",
+        ],
+      ],
     ]);
   });
 

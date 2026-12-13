@@ -175,14 +175,16 @@ export type CanteenState =
   | { canteen: Canteen; state: "closed" | "closedForToday" };
 
 /**
- * The state of each canteen on `date`. With `time`, the current time on that day, a canteen whose
- * latest end of the opening hours is at or before `time` is closed for today (SPEC.md, "Terms").
+ * The state of each canteen on `date`. With `now`, the current date and time in Europe/Berlin
+ * (like {@link berlinTime}), a canteen whose latest end of the opening hours is at or before the
+ * current time is closed for today if `date` is today (SPEC.md, "Terms").
  */
 export function dayStates(
   plans: MealPlans,
   date: string,
-  time?: string,
+  now?: { date: string; time: string },
 ): CanteenState[] {
+  const time = now?.date === date ? now.time : undefined;
   return plans.map(({ canteen, days }) => {
     const day = days.find((plan) => plan.date === date);
     if (day === undefined) {
@@ -210,8 +212,9 @@ export function currentDay(
   plans: MealPlans,
   now: number,
 ): { date: string; states: CanteenState[] } | undefined {
-  const { date: today, time } = berlinTime(now);
-  const states = dayStates(plans, today, time);
+  const current = berlinTime(now);
+  const today = current.date;
+  const states = dayStates(plans, today, current);
   if (states.some(({ state }) => state === "open")) {
     return { date: today, states };
   }

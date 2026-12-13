@@ -11,7 +11,7 @@ are defined in [SPEC.md](../SPEC.md#terms).
 - **Given** any query text, **when** the bot answers the inline query, **then** the text is
   ignored.
 - **Given** the results, **when** the user chooses a day, **then** it sends the
-  [meal plan message](meal-plan-message.md) for that day. Opening hours don't matter here.
+  [meal plan message](meal-plan-message.md) for that day.
 - **Given** there are no available days, **when** a user sends an inline query, **then** the only
   result is `Zurzeit gibt es keine Speisepläne.`, and choosing it sends this text.
 - **Given** any inline query, **when** the bot answers it, **then** the results are not cached
