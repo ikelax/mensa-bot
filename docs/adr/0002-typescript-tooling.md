@@ -21,8 +21,7 @@
 ## Why
 
 - Type errors, also in handling the Mensaar API's responses, are found before deploying.
-- The renewed bot follows the whoami-bot, so both bots use the same tooling. The old bot's README
-  already considered TypeScript and ESLint.
+- The old bot's README already considered TypeScript and ESLint.
 
 ## What changes
 

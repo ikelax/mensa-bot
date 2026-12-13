@@ -27,8 +27,6 @@
 
 - The renewed bot needs a schedule (daily meal plans) and storage (registered chats). It should
   cost nothing to run and need no server to maintain; the Workers free plan covers that.
-- The whoami-bot already runs on Cloudflare Workers; the same setup keeps both bots easy to
-  maintain.
 
 ## What changes
 

@@ -9,8 +9,8 @@
 
 ## Why
 
-Unlike the whoami-bot, this bot uses Workers-specific APIs (KV, Cron Triggers), which the
-whoami-bot named as a reason to revisit running tests in workerd. Still, Node is enough:
+The bot uses Workers-specific APIs (KV, Cron Triggers), which would be a reason to run the tests
+in workerd. Still, Node is enough:
 
 - `@cloudflare/vitest-pool-workers` (0.23.0) still requires Vitest 4; the project uses Vitest 5,
   so Vitest would have to be downgraded.
