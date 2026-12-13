@@ -1,0 +1,477 @@
+{
+  "days": [
+    {
+      "date": "2026-12-07T00:00:00.000Z",
+      "isPast": false,
+      "counters": [
+        {
+          "id": "Café B4.r1sta",
+          "displayName": "Café B4.r1sta",
+          "description": "",
+          "openingHours": {
+            "start": "1970-01-01T11:30:00.000Z",
+            "end": "1970-01-01T14:00:00.000Z"
+          },
+          "color": { "r": 128, "g": 0, "b": 255 },
+          "feedback": {
+            "start": "2026-12-07T10:30:00.000Z",
+            "end": "2026-12-08T13:00:00.000Z"
+          },
+          "meals": [
+            {
+              "name": "„rein pflanzlich“ Rote Linsensuppe",
+              "notices": ["ha"],
+              "components": [
+                {
+                  "name": "Körnerbrötchen",
+                  "notices": ["se", "we", "ro", "ge"]
+                }
+              ],
+              "prices": { "s": "3,30", "m": "4,45", "g": "5,15" }
+            }
+          ]
+        },
+        {
+          "id": "Barista Abendessen",
+          "displayName": "Café B4.r1sta (Abendessen)",
+          "description": "",
+          "openingHours": {
+            "start": "1970-01-01T16:00:00.000Z",
+            "end": "1970-01-01T18:30:00.000Z"
+          },
+          "color": { "r": 135, "g": 10, "b": 194 },
+          "feedback": {
+            "start": "2026-12-07T15:00:00.000Z",
+            "end": "2026-12-08T17:30:00.000Z"
+          },
+          "meals": [
+            {
+              "name": "Mac&Cheese",
+              "notices": ["fs", "ks", "kn", "ei", "la", "snf", "we"],
+              "components": [{ "name": "Röstzwiebeln", "notices": ["la"] }],
+              "prices": { "s": "4,10", "m": "5,25", "g": "5,95" }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-08T00:00:00.000Z",
+      "isPast": false,
+      "counters": [
+        {
+          "id": "Café B4.r1sta",
+          "displayName": "Café B4.r1sta",
+          "description": "",
+          "openingHours": {
+            "start": "1970-01-01T11:30:00.000Z",
+            "end": "1970-01-01T14:00:00.000Z"
+          },
+          "color": { "r": 128, "g": 0, "b": 255 },
+          "feedback": {
+            "start": "2026-12-08T10:30:00.000Z",
+            "end": "2026-12-09T13:00:00.000Z"
+          },
+          "meals": [
+            {
+              "name": "Grünkohl-Hanf-Bratling",
+              "notices": ["vn", "ba"],
+              "components": [
+                { "name": "Vegan:Braune Soße", "notices": ["vn"] },
+                {
+                  "name": "Vegan:Hausgemachter Kartoffelstampf mit Erbsen",
+                  "notices": ["so"]
+                }
+              ],
+              "category": "Vegan"
+            }
+          ]
+        },
+        {
+          "id": "Barista Abendessen",
+          "displayName": "Café B4.r1sta (Abendessen)",
+          "description": "",
+          "openingHours": {
+            "start": "1970-01-01T16:00:00.000Z",
+            "end": "1970-01-01T18:30:00.000Z"
+          },
+          "color": { "r": 135, "g": 10, "b": 194 },
+          "feedback": {
+            "start": "2026-12-08T15:00:00.000Z",
+            "end": "2026-12-09T17:30:00.000Z"
+          },
+          "meals": [
+            {
+              "name": "Indonesischer Reisteller mit Gemüse",
+              "notices": ["kn", "sl", "snf"],
+              "components": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-09T00:00:00.000Z",
+      "isPast": false,
+      "counters": [
+        {
+          "id": "Café B4.r1sta",
+          "displayName": "Café B4.r1sta",
+          "description": "",
+          "openingHours": {
+            "start": "1970-01-01T11:30:00.000Z",
+            "end": "1970-01-01T14:00:00.000Z"
+          },
+          "color": { "r": 128, "g": 0, "b": 255 },
+          "feedback": {
+            "start": "2026-12-09T10:30:00.000Z",
+            "end": "2026-12-10T13:00:00.000Z"
+          },
+          "meals": [
+            {
+              "name": "Kichererbsencurry",
+              "notices": ["vn", "we"],
+              "components": [{ "name": "Jasmin Reis", "notices": [] }],
+              "category": "Vegan"
+            }
+          ]
+        },
+        {
+          "id": "Barista Abendessen",
+          "displayName": "Café B4.r1sta (Abendessen)",
+          "description": "",
+          "openingHours": {
+            "start": "1970-01-01T16:00:00.000Z",
+            "end": "1970-01-01T18:30:00.000Z"
+          },
+          "color": { "r": 135, "g": 10, "b": 194 },
+          "feedback": {
+            "start": "2026-12-09T15:00:00.000Z",
+            "end": "2026-12-10T17:30:00.000Z"
+          },
+          "meals": [
+            {
+              "name": "Spagehtti mit Karottenpesto",
+              "notices": ["kn", "we", "wa"],
+              "components": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-10T00:00:00.000Z",
+      "isPast": false,
+      "counters": [
+        {
+          "id": "Café B4.r1sta",
+          "displayName": "Café B4.r1sta",
+          "description": "",
+          "openingHours": {
+            "start": "1970-01-01T11:30:00.000Z",
+            "end": "1970-01-01T14:00:00.000Z"
+          },
+          "color": { "r": 128, "g": 0, "b": 255 },
+          "feedback": {
+            "start": "2026-12-10T10:30:00.000Z",
+            "end": "2026-12-11T13:00:00.000Z"
+          },
+          "meals": [
+            {
+              "name": "„rein pflanzlich“ Penne Rigate mit getrockneten Tomaten",
+              "notices": ["bl", "vn", "we"],
+              "components": []
+            }
+          ]
+        },
+        {
+          "id": "Barista Abendessen",
+          "displayName": "Café B4.r1sta (Abendessen)",
+          "description": "",
+          "openingHours": {
+            "start": "1970-01-01T16:00:00.000Z",
+            "end": "1970-01-01T18:30:00.000Z"
+          },
+          "color": { "r": 135, "g": 10, "b": 194 },
+          "feedback": {
+            "start": "2026-12-10T15:00:00.000Z",
+            "end": "2026-12-11T17:30:00.000Z"
+          },
+          "meals": [
+            {
+              "name": "Chili-Pasta mit Knoblauch",
+              "notices": ["kn", "vn", "we", "pi"],
+              "components": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-11T00:00:00.000Z",
+      "isPast": false,
+      "counters": [
+        {
+          "id": "Café B4.r1sta",
+          "displayName": "Café B4.r1sta",
+          "description": "",
+          "openingHours": {
+            "start": "1970-01-01T11:30:00.000Z",
+            "end": "1970-01-01T14:00:00.000Z"
+          },
+          "color": { "r": 128, "g": 0, "b": 255 },
+          "feedback": {
+            "start": "2026-12-11T10:30:00.000Z",
+            "end": "2026-12-12T13:00:00.000Z"
+          },
+          "meals": [
+            {
+              "name": "Penne Rigate",
+              "notices": ["we"],
+              "components": [
+                {
+                  "name": "Karotten in Käsebechamelsoße",
+                  "notices": ["ve", "la"]
+                },
+                { "name": "Geriebener Käse", "notices": ["la"] }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "Barista Abendessen",
+          "displayName": "Café B4.r1sta (Abendessen)",
+          "description": "",
+          "openingHours": {
+            "start": "1970-01-01T16:00:00.000Z",
+            "end": "1970-01-01T18:30:00.000Z"
+          },
+          "color": { "r": 135, "g": 10, "b": 194 },
+          "feedback": {
+            "start": "2026-12-11T15:00:00.000Z",
+            "end": "2026-12-12T17:30:00.000Z"
+          },
+          "meals": [
+            {
+              "name": "Ratatouille",
+              "notices": ["kn"],
+              "components": [{ "name": "Cous-Cous", "notices": ["we"] }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-14T00:00:00.000Z",
+      "isPast": false,
+      "counters": [
+        {
+          "id": "Café B4.r1sta",
+          "displayName": "Café B4.r1sta",
+          "description": "",
+          "openingHours": {
+            "start": "1970-01-01T11:30:00.000Z",
+            "end": "1970-01-01T14:00:00.000Z"
+          },
+          "color": { "r": 128, "g": 0, "b": 255 },
+          "feedback": {
+            "start": "2026-12-14T10:30:00.000Z",
+            "end": "2026-12-15T13:00:00.000Z"
+          },
+          "meals": [
+            {
+              "name": "Süßkartoffel-Curry",
+              "notices": ["kn", "la", "sl", "snf"],
+              "components": [{ "name": "Brötchen", "notices": ["la", "we"] }]
+            }
+          ]
+        },
+        {
+          "id": "Barista Abendessen",
+          "displayName": "Café B4.r1sta (Abendessen)",
+          "description": "",
+          "openingHours": {
+            "start": "1970-01-01T16:00:00.000Z",
+            "end": "1970-01-01T18:30:00.000Z"
+          },
+          "color": { "r": 135, "g": 10, "b": 194 },
+          "feedback": {
+            "start": "2026-12-14T15:00:00.000Z",
+            "end": "2026-12-15T17:30:00.000Z"
+          },
+          "meals": [
+            {
+              "name": "Rustico Rustico mit Pesto + Pinienkerne",
+              "notices": ["ei", "so", "la", "we"],
+              "components": [
+                { "name": "Tomatensoße „Toskana“", "notices": ["kn"] }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-15T00:00:00.000Z",
+      "isPast": false,
+      "counters": [
+        {
+          "id": "Café B4.r1sta",
+          "displayName": "Café B4.r1sta",
+          "description": "",
+          "openingHours": {
+            "start": "1970-01-01T11:30:00.000Z",
+            "end": "1970-01-01T14:00:00.000Z"
+          },
+          "color": { "r": 128, "g": 0, "b": 255 },
+          "feedback": {
+            "start": "2026-12-15T10:30:00.000Z",
+            "end": "2026-12-16T13:00:00.000Z"
+          },
+          "meals": [
+            {
+              "name": "Thai Gemüsecurry mit Reis",
+              "notices": ["vn", "kn"],
+              "components": [{ "name": "Jasmin Reis", "notices": [] }],
+              "category": "Vegan"
+            }
+          ]
+        },
+        {
+          "id": "Barista Abendessen",
+          "displayName": "Café B4.r1sta (Abendessen)",
+          "description": "",
+          "openingHours": {
+            "start": "1970-01-01T16:00:00.000Z",
+            "end": "1970-01-01T18:30:00.000Z"
+          },
+          "color": { "r": 135, "g": 10, "b": 194 },
+          "feedback": {
+            "start": "2026-12-15T15:00:00.000Z",
+            "end": "2026-12-16T17:30:00.000Z"
+          },
+          "meals": [
+            {
+              "name": "„rein pflanzlich“ Kartoffel-Gemüsepfanne",
+              "notices": [],
+              "components": [
+                {
+                  "name": "„rein pflanzlich“ Sesam-Kräuter-Dip",
+                  "notices": ["ao", "vn", "so", "se"]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-16T00:00:00.000Z",
+      "isPast": false,
+      "counters": [
+        {
+          "id": "Café B4.r1sta",
+          "displayName": "Café B4.r1sta",
+          "description": "",
+          "openingHours": {
+            "start": "1970-01-01T11:30:00.000Z",
+            "end": "1970-01-01T14:00:00.000Z"
+          },
+          "color": { "r": 128, "g": 0, "b": 255 },
+          "feedback": {
+            "start": "2026-12-16T10:30:00.000Z",
+            "end": "2026-12-17T13:00:00.000Z"
+          },
+          "meals": [
+            {
+              "name": "Pikante Sesamnudeln mit 8 Schätzen",
+              "notices": ["en", "so", "se", "we"],
+              "components": [],
+              "category": "mensaVital"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17T00:00:00.000Z",
+      "isPast": false,
+      "counters": [
+        {
+          "id": "Café B4.r1sta",
+          "displayName": "Café B4.r1sta",
+          "description": "",
+          "openingHours": {
+            "start": "1970-01-01T11:30:00.000Z",
+            "end": "1970-01-01T14:00:00.000Z"
+          },
+          "color": { "r": 128, "g": 0, "b": 255 },
+          "feedback": {
+            "start": "2026-12-17T10:30:00.000Z",
+            "end": "2026-12-18T13:00:00.000Z"
+          },
+          "meals": [
+            {
+              "name": "„rein pflanzlich“ Zucchinigemüse mit Linsen, Rucola auf Penne Rigate (biologischer Anbau)",
+              "notices": ["we"],
+              "components": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-18T00:00:00.000Z",
+      "isPast": false,
+      "counters": [
+        {
+          "id": "Café B4.r1sta",
+          "displayName": "Café B4.r1sta",
+          "description": "",
+          "openingHours": {
+            "start": "1970-01-01T11:30:00.000Z",
+            "end": "1970-01-01T14:00:00.000Z"
+          },
+          "color": { "r": 128, "g": 0, "b": 255 },
+          "feedback": {
+            "start": "2026-12-18T10:30:00.000Z",
+            "end": "2026-12-19T13:00:00.000Z"
+          },
+          "meals": [
+            {
+              "name": "„rein pflanzlich“ Kräuter-Gnocchi-Pfanne mit Broccoli und Pilzen",
+              "notices": ["kn", "we"],
+              "components": []
+            }
+          ]
+        },
+        {
+          "id": "Barista Abendessen",
+          "displayName": "Café B4.r1sta (Abendessen)",
+          "description": "",
+          "openingHours": {
+            "start": "1970-01-01T16:00:00.000Z",
+            "end": "1970-01-01T18:30:00.000Z"
+          },
+          "color": { "r": 135, "g": 10, "b": 194 },
+          "feedback": {
+            "start": "2026-12-18T15:00:00.000Z",
+            "end": "2026-12-19T17:30:00.000Z"
+          },
+          "meals": [
+            {
+              "name": "„rein pflanzlich“ Erdnusssuppe mit Kartoffeln und Pak Choi",
+              "notices": ["ks", "gv", "kn", "en", "so", "se", "we"],
+              "components": [
+                {
+                  "name": "Körnerbrötchen",
+                  "notices": ["se", "we", "ro", "ge"]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

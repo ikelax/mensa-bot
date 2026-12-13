@@ -1,0 +1,1465 @@
+{
+  "days": [
+    {
+      "date": "2026-12-07T00:00:00.000Z",
+      "isPast": false,
+      "counters": [
+        {
+          "id": "Menü 1",
+          "displayName": "Menü 1",
+          "description": "Aufgang A",
+          "openingHours": {
+            "start": "1970-01-01T11:30:00.000Z",
+            "end": "1970-01-01T14:15:00.000Z"
+          },
+          "color": { "r": 217, "g": 38, "b": 26 },
+          "feedback": {
+            "start": "2026-12-07T10:30:00.000Z",
+            "end": "2026-12-08T13:15:00.000Z"
+          },
+          "meals": [
+            {
+              "name": "„Picadillo“ Argentinisches Hackfleischgericht",
+              "notices": ["kn"],
+              "components": [
+                { "name": "Cous-Cous", "notices": ["we"] },
+                { "name": "Alternativbeilage", "notices": [] },
+                {
+                  "name": "Pusztasalat",
+                  "notices": ["fs", "sm", "ei", "la", "snf", "we"]
+                },
+                { "name": "Weihnachtsengel", "notices": ["la", "we", "ge"] }
+              ],
+              "prices": { "s": "3,65", "m": "6,70", "g": "9,35" }
+            }
+          ]
+        },
+        {
+          "id": "Menü 2",
+          "displayName": "Menü 2",
+          "description": "Aufgang B",
+          "openingHours": {
+            "start": "1970-01-01T11:30:00.000Z",
+            "end": "1970-01-01T14:15:00.000Z"
+          },
+          "color": { "r": 21, "g": 135, "b": 207 },
+          "feedback": {
+            "start": "2026-12-07T10:30:00.000Z",
+            "end": "2026-12-08T13:15:00.000Z"
+          },
+          "meals": [
+            {
+              "name": "Pasta „Boccolotti“ mit Tomaten-Zucchini-Bechamelsoße",
+              "notices": ["we", "kn", "la"],
+              "components": [
+                { "name": "Bunt gemischter Blattsalat", "notices": [] },
+                { "name": "Weiße Salatsoße", "notices": ["fs", "la", "snf"] },
+                { "name": "Klare Salatsoße", "notices": ["snf"] },
+                { "name": "Weihnachtsengel", "notices": ["la", "we", "ge"] }
+              ],
+              "prices": { "s": "3,10", "m": "5,60", "g": "7,80" }
+            }
+          ]
+        },
+        {
+          "id": "Wahlessen",
+          "displayName": "Wahlessen",
+          "description": "Aufgang C",
+          "openingHours": {
+            "start": "1970-01-01T11:30:00.000Z",
+            "end": "1970-01-01T13:45:00.000Z"
+          },
+          "color": { "r": 245, "g": 204, "b": 43 },
+          "feedback": {
+            "start": "2026-12-07T10:30:00.000Z",
+            "end": "2026-12-08T12:45:00.000Z"
+          },
+          "meals": [
+            {
+              "name": "Wraps „Pulled Turkey“ mit Tomaten-Frischkäse-Dip",
+              "notices": ["ks", "gf", "kn", "ba", "we", "la"],
+              "components": [],
+              "prices": { "s": "5,30", "m": "6,45", "g": "7,15" }
+            },
+            {
+              "name": "„rein pflanzlich“ Rote Linsensuppe",
+              "notices": ["ha"],
+              "components": [
+                {
+                  "name": "Körnerbrötchen",
+                  "notices": ["se", "we", "ro", "ge"]
+                }
+              ],
+              "prices": { "s": "3,30", "m": "4,45", "g": "5,15" }
+            },
+            {
+              "name": "Salatbuffet",
+              "notices": [],
+              "components": [
+                { "name": "Tomatensalat", "notices": [] },
+                { "name": "Weißkraut", "notices": [] },
+                { "name": "Gurken", "notices": [] },
+                { "name": "Zwiebelringe", "notices": [] },
+                { "name": "Karotten", "notices": [] },
+                { "name": "Gemischter Paprika", "notices": [] },
+                { "name": "Mais", "notices": [] },
+                { "name": "Peperoni", "notices": [] },
+                { "name": "Lollo Bianco", "notices": [] },
+                { "name": "Lollo Rosso", "notices": [] },
+                { "name": "Radicchio", "notices": [] },
+                { "name": "Klare Salatsoße", "notices": ["snf"] },
+                { "name": "Limetten-Joghurt-Dressing", "notices": ["la"] },
+                { "name": "Kräuter und Hülsenfrüchte", "notices": [] }
+              ],
+              "prices": { "s": "3,70", "m": "4,90", "g": "5,70" }
+            }
+          ]
+        },
+        {
+          "id": "mensacafe",
+          "displayName": "Mensacafé",
+          "description": "Erdgeschoss",
+          "openingHours": {
+            "start": "1970-01-01T11:15:00.000Z",
+            "end": "1970-01-01T14:15:00.000Z"
+          },
+          "color": { "r": 16, "g": 107, "b": 10 },
+          "feedback": {
+            "start": "2026-12-07T10:15:00.000Z",
+            "end": "2026-12-08T13:15:00.000Z"
+          },
+          "meals": [
+            {
+              "name": "Bratwurst mit Ketchup",
+              "notices": ["swf"],
+              "components": [{ "name": "Pommes Frites", "notices": ["ba"] }],
+              "prices": { "s": "4,25", "m": "5,40", "g": "6,10" }
+            },
+            {
+              "name": "„rein pflanzlich“ Bratwurst mit Ketchup",
+              "notices": [],
+              "components": [{ "name": "Pommes Frites", "notices": ["ba"] }],
+              "prices": { "s": "4,05", "m": "5,20", "g": "5,90" }
+            }
+          ]
+        },
+        {
+          "id": "info",
+          "displayName": "Information",
+          "description": "",
+          "color": { "r": 0, "g": 0, "b": 0 },
+          "meals": [
+            {
+              "name": "„Mensahilfe für bedürftige Studierende“",
+              "notices": [],
+              "components": [
+                {
+                  "name": "Unter Vorlage des Berechtigungsscheines erhalten Sie das Vegetarische Menü 2",
+                  "notices": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-08T00:00:00.000Z",
+      "isPast": false,
+      "counters": [
+        {
+          "id": "Menü 1",
+          "displayName": "Menü 1",
+          "description": "Aufgang A",
+          "openingHours": {
+            "start": "1970-01-01T11:30:00.000Z",
+            "end": "1970-01-01T14:15:00.000Z"
+          },
+          "color": { "r": 217, "g": 38, "b": 26 },
+          "feedback": {
+            "start": "2026-12-08T10:30:00.000Z",
+            "end": "2026-12-09T13:15:00.000Z"
+          },
+          "meals": [
+            {
+              "name": "Fischfilet im Backteig",
+              "notices": ["ba", "fnf", "fi", "snf", "we"],
+              "components": [
+                {
+                  "name": "Remouladensoße",
+                  "notices": ["sm", "ei", "la", "snf", "we"]
+                },
+                {
+                  "name": "Petersilienkartoffel (aus biologischem Anbau)",
+                  "notices": []
+                },
+                { "name": "Alternativbeilage", "notices": [] },
+                { "name": "Bunt gemischter Blattsalat", "notices": [] },
+                { "name": "Klare Salatsoße", "notices": ["snf"] },
+                { "name": "Weiße Salatsoße", "notices": ["fs", "la", "snf"] },
+                { "name": "Obst", "notices": [] }
+              ],
+              "prices": { "s": "3,65", "m": "6,70", "g": "9,35" }
+            }
+          ]
+        },
+        {
+          "id": "Menü 2",
+          "displayName": "Menü 2",
+          "description": "Aufgang B",
+          "openingHours": {
+            "start": "1970-01-01T11:30:00.000Z",
+            "end": "1970-01-01T14:15:00.000Z"
+          },
+          "color": { "r": 21, "g": 135, "b": 207 },
+          "feedback": {
+            "start": "2026-12-08T10:30:00.000Z",
+            "end": "2026-12-09T13:15:00.000Z"
+          },
+          "meals": [
+            {
+              "name": "Vegetarisches Paprikaragout mit Reis",
+              "notices": ["vn", "fs"],
+              "components": [
+                {
+                  "name": "Karottensalat",
+                  "notices": ["fs", "sm", "ve", "ei", "la", "snf", "we"]
+                },
+                { "name": "Schokoladenpudding", "notices": ["la"] }
+              ],
+              "prices": { "s": "3,10", "m": "5,60", "g": "7,80" },
+              "category": "Vegan"
+            }
+          ]
+        },
+        {
+          "id": "Wahlessen",
+          "displayName": "Wahlessen",
+          "description": "Aufgang C",
+          "openingHours": {
+            "start": "1970-01-01T11:30:00.000Z",
+            "end": "1970-01-01T13:45:00.000Z"
+          },
+          "color": { "r": 245, "g": 204, "b": 43 },
+          "feedback": {
+            "start": "2026-12-08T10:30:00.000Z",
+            "end": "2026-12-09T12:45:00.000Z"
+          },
+          "meals": [
+            {
+              "name": "Aktionstheke WOK-Station",
+              "notices": [],
+              "components": [
+                {
+                  "name": "Gebratene Nudeln mit Rindfleisch",
+                  "notices": ["nsf", "kn", "en", "so", "sl", "se", "we"]
+                }
+              ]
+            },
+            {
+              "name": "Pizza „Barbecue“ mit Rinderhackfleisch und Dürrfleisch",
+              "notices": ["swf", "azf", "la", "sl", "we"],
+              "components": []
+            },
+            {
+              "name": "Pizza mit frischen Champignons",
+              "notices": ["la", "we"],
+              "components": []
+            },
+            {
+              "name": "Salatbuffet",
+              "notices": [],
+              "components": [
+                { "name": "Tomatensalat", "notices": [] },
+                { "name": "Weisskraut", "notices": [] },
+                { "name": "Gurken", "notices": [] },
+                { "name": "Zwiebelringe", "notices": [] },
+                { "name": "Karotten", "notices": [] },
+                { "name": "Gemischter Paprika", "notices": [] },
+                { "name": "Mais", "notices": [] },
+                { "name": "Peperoni", "notices": [] },
+                { "name": "Romasalat", "notices": [] },
+                { "name": "Kopfsalat", "notices": [] },
+                { "name": "Radicchio", "notices": [] },
+                { "name": "Klare Salatsoße", "notices": ["snf"] }
+              ],
+              "prices": { "s": "3,70", "m": "4,90", "g": "5,70" }
+            }
+          ]
+        },
+        {
+          "id": "mensacafe",
+          "displayName": "Mensacafé",
+          "description": "Erdgeschoss",
+          "openingHours": {
+            "start": "1970-01-01T11:15:00.000Z",
+            "end": "1970-01-01T14:15:00.000Z"
+          },
+          "color": { "r": 16, "g": 107, "b": 10 },
+          "feedback": {
+            "start": "2026-12-08T10:15:00.000Z",
+            "end": "2026-12-09T13:15:00.000Z"
+          },
+          "meals": [
+            {
+              "name": "Grünkohl-Hanf-Bratling",
+              "notices": ["vn", "ba"],
+              "components": [
+                { "name": "Vegan:Braune Soße", "notices": ["vn"] },
+                {
+                  "name": "Vegan:Hausgemachter Kartoffelstampf mit Erbsen",
+                  "notices": ["so"]
+                }
+              ],
+              "category": "Vegan"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-09T00:00:00.000Z",
+      "isPast": false,
+      "counters": [
+        {
+          "id": "Menü 1",
+          "displayName": "Menü 1",
+          "description": "Aufgang A",
+          "openingHours": {
+            "start": "1970-01-01T11:30:00.000Z",
+            "end": "1970-01-01T14:15:00.000Z"
+          },
+          "color": { "r": 217, "g": 38, "b": 26 },
+          "feedback": {
+            "start": "2026-12-09T10:30:00.000Z",
+            "end": "2026-12-10T13:15:00.000Z"
+          },
+          "meals": [
+            {
+              "name": "Hähnchengyros mit Balkangemüse",
+              "notices": ["gf", "azf", "la", "sl", "snf"],
+              "components": [
+                {
+                  "name": "Knoblauchsoße",
+                  "notices": ["sm", "kn", "ei", "la", "snf", "we"]
+                },
+                { "name": "Pommes Frites", "notices": ["ba"] },
+                { "name": "Alternativbeilage", "notices": [] },
+                { "name": "Schokoladenpudding", "notices": ["la", "we"] }
+              ],
+              "prices": { "s": "3,65", "m": "6,70", "g": "9,35" }
+            }
+          ]
+        },
+        {
+          "id": "Menü 2",
+          "displayName": "Menü 2",
+          "description": "Aufgang B",
+          "openingHours": {
+            "start": "1970-01-01T11:30:00.000Z",
+            "end": "1970-01-01T14:15:00.000Z"
+          },
+          "color": { "r": 21, "g": 135, "b": 207 },
+          "feedback": {
+            "start": "2026-12-09T10:30:00.000Z",
+            "end": "2026-12-10T13:15:00.000Z"
+          },
+          "meals": [
+            {
+              "name": "„rein pflanzlich“ Erdnusssuppe mit Kartoffeln und Pak Choi",
+              "notices": ["ks", "gv", "kn", "en", "so", "se", "we"],
+              "components": [
+                {
+                  "name": "Körnerbrötchen",
+                  "notices": ["se", "we", "ro", "ge"]
+                },
+                { "name": "Bunt gemischter Blattsalat", "notices": [] },
+                { "name": "Klare Salatsoße", "notices": ["snf"] },
+                { "name": "Weiße Salatsoße", "notices": ["fs", "la", "snf"] },
+                { "name": "Obst", "notices": [] }
+              ],
+              "prices": { "s": "3,10", "m": "5,60", "g": "7,80" }
+            }
+          ]
+        },
+        {
+          "id": "Wahlessen",
+          "displayName": "Wahlessen",
+          "description": "Aufgang C",
+          "openingHours": {
+            "start": "1970-01-01T11:30:00.000Z",
+            "end": "1970-01-01T13:45:00.000Z"
+          },
+          "color": { "r": 245, "g": 204, "b": 43 },
+          "feedback": {
+            "start": "2026-12-09T10:30:00.000Z",
+            "end": "2026-12-10T12:45:00.000Z"
+          },
+          "meals": [
+            {
+              "name": "ZiS: Spezialitätentag",
+              "notices": [],
+              "components": [
+                {
+                  "name": "Guatemaltekische Shucos (Guatemaltekische Hot Dogs)",
+                  "notices": ["sm", "al", "kn", "ei", "snf", "we", "ge"]
+                },
+                { "name": "Avocado-Dip", "notices": ["kn", "la"] }
+              ]
+            },
+            {
+              "name": "Riesenschnitzel vom Schwein",
+              "notices": ["swf", "ba", "we"],
+              "components": [
+                { "name": "Zitrone", "notices": [] },
+                { "name": "Twister Fries", "notices": ["kn", "we"] }
+              ]
+            },
+            {
+              "name": "Salatbuffet",
+              "notices": [],
+              "components": [
+                { "name": "Tomatensalat", "notices": [] },
+                { "name": "Weisskraut", "notices": [] },
+                { "name": "Gurken", "notices": [] },
+                { "name": "Zwiebelringe", "notices": [] },
+                { "name": "Karotten", "notices": [] },
+                { "name": "Gemischter Paprika", "notices": [] },
+                { "name": "Mais", "notices": [] },
+                { "name": "Peperoni", "notices": [] },
+                { "name": "Lollo Bianco", "notices": [] },
+                { "name": "Eichblattsalat", "notices": [] },
+                { "name": "Radicchio", "notices": [] },
+                { "name": "Klare Salatsoße", "notices": ["snf"] }
+              ],
+              "prices": { "s": "3,70", "m": "4,90", "g": "5,70" }
+            }
+          ]
+        },
+        {
+          "id": "mensacafe",
+          "displayName": "Mensacafé",
+          "description": "Erdgeschoss",
+          "openingHours": {
+            "start": "1970-01-01T11:15:00.000Z",
+            "end": "1970-01-01T14:15:00.000Z"
+          },
+          "color": { "r": 16, "g": 107, "b": 10 },
+          "feedback": {
+            "start": "2026-12-09T10:15:00.000Z",
+            "end": "2026-12-10T13:15:00.000Z"
+          },
+          "meals": [
+            {
+              "name": "Kichererbsencurry",
+              "notices": ["vn", "we"],
+              "components": [{ "name": "Jasmin Reis", "notices": [] }],
+              "category": "Vegan"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-10T00:00:00.000Z",
+      "isPast": false,
+      "counters": [
+        {
+          "id": "Menü 1",
+          "displayName": "Menü 1",
+          "description": "Aufgang A",
+          "openingHours": {
+            "start": "1970-01-01T11:30:00.000Z",
+            "end": "1970-01-01T14:15:00.000Z"
+          },
+          "color": { "r": 217, "g": 38, "b": 26 },
+          "feedback": {
+            "start": "2026-12-10T10:30:00.000Z",
+            "end": "2026-12-11T13:15:00.000Z"
+          },
+          "meals": [
+            {
+              "name": "Paniertes Schnitzel vom Schwein",
+              "notices": ["swf", "we"],
+              "components": [
+                {
+                  "name": "Nudelsalat „Italienische Art“",
+                  "notices": [
+                    "fs",
+                    "ks",
+                    "gv",
+                    "bl",
+                    "kn",
+                    "ei",
+                    "la",
+                    "snf",
+                    "we"
+                  ]
+                },
+                { "name": "Alternativbeilage", "notices": [] },
+                { "name": "Bunt gemischter Blattsalat", "notices": [] },
+                { "name": "Klare Salatsoße", "notices": ["snf"] },
+                { "name": "Weiße Salatsoße", "notices": ["fs", "la", "snf"] },
+                { "name": "Obst", "notices": [] }
+              ],
+              "prices": { "s": "3,65", "m": "6,70", "g": "9,35" }
+            }
+          ]
+        },
+        {
+          "id": "Menü 2",
+          "displayName": "Menü 2",
+          "description": "Aufgang B",
+          "openingHours": {
+            "start": "1970-01-01T11:30:00.000Z",
+            "end": "1970-01-01T14:15:00.000Z"
+          },
+          "color": { "r": 21, "g": 135, "b": 207 },
+          "feedback": {
+            "start": "2026-12-10T10:30:00.000Z",
+            "end": "2026-12-11T13:15:00.000Z"
+          },
+          "meals": [
+            {
+              "name": "Vegetarisches Gemüse Cous-Cous mit Harissa",
+              "notices": ["fs", "kn", "ve", "vn", "we"],
+              "components": [
+                {
+                  "name": "Bunter Rohkostsalat",
+                  "notices": ["fs", "sm", "ei", "la", "snf", "we"]
+                },
+                { "name": "Mandarinenquark", "notices": ["la"] }
+              ],
+              "prices": { "s": "3,10", "m": "5,60", "g": "7,80" }
+            }
+          ]
+        },
+        {
+          "id": "Wahlessen",
+          "displayName": "Wahlessen",
+          "description": "Aufgang C",
+          "openingHours": {
+            "start": "1970-01-01T11:30:00.000Z",
+            "end": "1970-01-01T13:45:00.000Z"
+          },
+          "color": { "r": 245, "g": 204, "b": 43 },
+          "feedback": {
+            "start": "2026-12-10T10:30:00.000Z",
+            "end": "2026-12-11T12:45:00.000Z"
+          },
+          "meals": [
+            {
+              "name": "Gebackenes Seelachsfilet im Reismantel",
+              "notices": ["fi", "we", "ro", "ge", "ha"],
+              "components": [{ "name": "Salzkartoffeln", "notices": [] }]
+            },
+            {
+              "name": "Flammkuchen „Elsässer Art“",
+              "notices": ["ks", "ao", "swf", "la", "we"],
+              "components": []
+            },
+            {
+              "name": "Flammkuchen „Mediteran“",
+              "notices": ["la", "we"],
+              "components": []
+            },
+            {
+              "name": "Salatbuffet",
+              "notices": [],
+              "components": [
+                { "name": "Tomatensalat", "notices": [] },
+                { "name": "Weisskraut", "notices": [] },
+                { "name": "Gurken", "notices": [] },
+                { "name": "Zwiebelringe", "notices": [] },
+                { "name": "Karotten", "notices": [] },
+                { "name": "Gemischter Paprika", "notices": [] },
+                { "name": "Mais", "notices": [] },
+                { "name": "Peperoni", "notices": [] },
+                { "name": "Chicoree", "notices": [] },
+                { "name": "Lollo Bianco", "notices": [] },
+                { "name": "Radicchio", "notices": [] },
+                { "name": "Klare Salatsoße", "notices": ["snf"] }
+              ],
+              "prices": { "s": "3,70", "m": "4,90", "g": "5,70" }
+            }
+          ]
+        },
+        {
+          "id": "mensacafe",
+          "displayName": "Mensacafé",
+          "description": "Erdgeschoss",
+          "openingHours": {
+            "start": "1970-01-01T11:15:00.000Z",
+            "end": "1970-01-01T14:15:00.000Z"
+          },
+          "color": { "r": 16, "g": 107, "b": 10 },
+          "feedback": {
+            "start": "2026-12-10T10:15:00.000Z",
+            "end": "2026-12-11T13:15:00.000Z"
+          },
+          "meals": [
+            {
+              "name": "„rein pflanzlich“ Penne Rigate mit getrockneten Tomaten",
+              "notices": ["bl", "vn", "we"],
+              "components": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-11T00:00:00.000Z",
+      "isPast": false,
+      "counters": [
+        {
+          "id": "Menü 1",
+          "displayName": "Menü 1",
+          "description": "Aufgang A",
+          "openingHours": {
+            "start": "1970-01-01T11:30:00.000Z",
+            "end": "1970-01-01T14:00:00.000Z"
+          },
+          "color": { "r": 217, "g": 38, "b": 26 },
+          "feedback": {
+            "start": "2026-12-11T10:30:00.000Z",
+            "end": "2026-12-12T13:00:00.000Z"
+          },
+          "meals": [
+            {
+              "name": "Bratwurst",
+              "notices": ["swf"],
+              "components": [
+                { "name": "Currysoße", "notices": [] },
+                { "name": "Pommes Frites", "notices": ["ba"] },
+                { "name": "Alternativbeilage", "notices": [] },
+                { "name": "Gazpachosalat", "notices": ["fs", "kn", "snf"] },
+                { "name": "Bananenquark", "notices": ["la"] }
+              ],
+              "prices": { "s": "3,65", "m": "6,70", "g": "9,35" }
+            }
+          ]
+        },
+        {
+          "id": "Menü 2",
+          "displayName": "Menü 2",
+          "description": "Aufgang B",
+          "openingHours": {
+            "start": "1970-01-01T11:30:00.000Z",
+            "end": "1970-01-01T14:00:00.000Z"
+          },
+          "color": { "r": 21, "g": 135, "b": 207 },
+          "feedback": {
+            "start": "2026-12-11T10:30:00.000Z",
+            "end": "2026-12-12T13:00:00.000Z"
+          },
+          "meals": [
+            {
+              "name": "Penne Rigate",
+              "notices": ["we"],
+              "components": [
+                {
+                  "name": "Karotten in Käsebechamelsoße",
+                  "notices": ["ve", "la"]
+                },
+                { "name": "Geriebener Käse", "notices": ["la"] },
+                { "name": "Bunt gemischter Blattsalat", "notices": [] },
+                { "name": "Klare Salatsoße", "notices": ["snf"] },
+                { "name": "Weiße Salatsoße", "notices": ["fs", "la", "snf"] },
+                { "name": "Obst", "notices": [] }
+              ],
+              "prices": { "s": "3,10", "m": "5,60", "g": "7,80" }
+            }
+          ]
+        },
+        {
+          "id": "Wahlessen",
+          "displayName": "Wahlessen",
+          "description": "Aufgang C",
+          "openingHours": {
+            "start": "1970-01-01T11:30:00.000Z",
+            "end": "1970-01-01T13:45:00.000Z"
+          },
+          "color": { "r": 245, "g": 204, "b": 43 },
+          "feedback": {
+            "start": "2026-12-11T10:30:00.000Z",
+            "end": "2026-12-12T12:45:00.000Z"
+          },
+          "meals": [
+            {
+              "name": "Cordon bleu vom Schwein",
+              "notices": ["ks", "ao", "swf", "la", "we"],
+              "components": [
+                { "name": "Vegan: Scharfer Chilidip", "notices": [] },
+                { "name": "Pommes Wedges", "notices": ["we"] }
+              ]
+            },
+            {
+              "name": "„rein pflanzlich“ Pilzragout",
+              "notices": ["fs", "al", "snf", "sw", "ha"],
+              "components": [
+                { "name": "Semmelknödel", "notices": ["kn", "ba", "we"] }
+              ]
+            },
+            {
+              "name": "Salatbuffet",
+              "notices": [],
+              "components": [
+                { "name": "Tomatensalat", "notices": [] },
+                { "name": "Weisskraut", "notices": [] },
+                { "name": "Gurken", "notices": [] },
+                { "name": "Zwiebelringe", "notices": [] },
+                { "name": "Karotten", "notices": [] },
+                { "name": "Gemischter Paprika", "notices": [] },
+                { "name": "Mais", "notices": [] },
+                { "name": "Peperoni", "notices": [] },
+                { "name": "Kopfsalat", "notices": [] },
+                { "name": "Endiviensalat", "notices": [] },
+                { "name": "Radicchio", "notices": [] },
+                { "name": "Klare Salatsoße", "notices": ["snf"] }
+              ],
+              "prices": { "s": "3,70", "m": "4,90", "g": "5,70" }
+            }
+          ]
+        },
+        {
+          "id": "mensacafe",
+          "displayName": "Mensacafé",
+          "description": "Erdgeschoss",
+          "openingHours": {
+            "start": "1970-01-01T11:15:00.000Z",
+            "end": "1970-01-01T14:00:00.000Z"
+          },
+          "color": { "r": 16, "g": 107, "b": 10 },
+          "feedback": {
+            "start": "2026-12-11T10:15:00.000Z",
+            "end": "2026-12-12T13:00:00.000Z"
+          },
+          "meals": [
+            {
+              "name": "Hausgemachte Erbsensuppe",
+              "notices": ["gv", "sl", "we"],
+              "components": [
+                { "name": "Wiener Würstchen", "notices": ["swf"] },
+                { "name": "Brötchen", "notices": ["la", "we"] }
+              ]
+            },
+            {
+              "name": "Hausgemachte Erbsensuppe",
+              "notices": ["gv", "sl", "we"],
+              "components": [
+                {
+                  "name": "Körnerbrötchen",
+                  "notices": ["se", "we", "ro", "ge"]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-14T00:00:00.000Z",
+      "isPast": false,
+      "counters": [
+        {
+          "id": "Menü 1",
+          "displayName": "Menü 1",
+          "description": "Aufgang A",
+          "openingHours": {
+            "start": "1970-01-01T11:30:00.000Z",
+            "end": "1970-01-01T14:15:00.000Z"
+          },
+          "color": { "r": 217, "g": 38, "b": 26 },
+          "feedback": {
+            "start": "2026-12-14T10:30:00.000Z",
+            "end": "2026-12-15T13:15:00.000Z"
+          },
+          "meals": [
+            {
+              "name": "Wikingertopf",
+              "notices": ["swf", "kn", "azf", "ei", "la", "we"],
+              "components": [
+                { "name": "Salzkartoffeln", "notices": [] },
+                { "name": "Alternativbeilage", "notices": [] },
+                {
+                  "name": "Karottensalat",
+                  "notices": ["fs", "sm", "ve", "ei", "la", "snf", "we"]
+                },
+                { "name": "Panna Cotta", "notices": ["la"] }
+              ],
+              "prices": { "s": "3,65", "m": "6,70", "g": "9,35" }
+            }
+          ]
+        },
+        {
+          "id": "Menü 2",
+          "displayName": "Menü 2",
+          "description": "Aufgang B",
+          "openingHours": {
+            "start": "1970-01-01T11:30:00.000Z",
+            "end": "1970-01-01T14:15:00.000Z"
+          },
+          "color": { "r": 21, "g": 135, "b": 207 },
+          "feedback": {
+            "start": "2026-12-14T10:30:00.000Z",
+            "end": "2026-12-15T13:15:00.000Z"
+          },
+          "meals": [
+            {
+              "name": "Süßkartoffel-Curry",
+              "notices": ["kn", "la", "sl", "snf"],
+              "components": [
+                { "name": "Brötchen", "notices": ["la", "we"] },
+                { "name": "Bunt gemischter Blattsalat", "notices": [] },
+                { "name": "Klare Salatsoße", "notices": ["snf"] },
+                { "name": "Weiße Salatsoße", "notices": ["fs", "la", "snf"] },
+                { "name": "Obst", "notices": [] }
+              ],
+              "prices": { "s": "3,10", "m": "5,60", "g": "7,80" }
+            }
+          ]
+        },
+        {
+          "id": "Wahlessen",
+          "displayName": "Wahlessen",
+          "description": "Aufgang C",
+          "openingHours": {
+            "start": "1970-01-01T11:30:00.000Z",
+            "end": "1970-01-01T13:45:00.000Z"
+          },
+          "color": { "r": 245, "g": 204, "b": 43 },
+          "feedback": {
+            "start": "2026-12-14T10:30:00.000Z",
+            "end": "2026-12-15T12:45:00.000Z"
+          },
+          "meals": [
+            {
+              "name": "Hähnchenbruststeak Kokos-Currysoße und Reis",
+              "notices": ["gf", "we"],
+              "components": [],
+              "category": "mensaVital"
+            },
+            {
+              "name": "„rein pflanzlich“ Ägyptisches Kushari",
+              "notices": ["kn", "we"],
+              "components": []
+            },
+            {
+              "name": "Salatbuffet",
+              "notices": [],
+              "components": [
+                { "name": "Tomatensalat", "notices": [] },
+                { "name": "Weisskraut", "notices": [] },
+                { "name": "Gurken", "notices": [] },
+                { "name": "Zwiebelringe", "notices": [] },
+                { "name": "Karotten", "notices": [] },
+                { "name": "Gemischter Paprika", "notices": [] },
+                { "name": "Mais", "notices": [] },
+                { "name": "Peperoni", "notices": [] },
+                { "name": "Lollo Bianco", "notices": [] },
+                { "name": "Lollo Rosso", "notices": [] },
+                { "name": "Radicchio", "notices": [] },
+                { "name": "Klare Salatsoße", "notices": ["snf"] }
+              ],
+              "prices": { "s": "3,70", "m": "4,90", "g": "5,70" }
+            }
+          ]
+        },
+        {
+          "id": "mensacafe",
+          "displayName": "Mensacafé",
+          "description": "Erdgeschoss",
+          "openingHours": {
+            "start": "1970-01-01T11:15:00.000Z",
+            "end": "1970-01-01T14:15:00.000Z"
+          },
+          "color": { "r": 16, "g": 107, "b": 10 },
+          "feedback": {
+            "start": "2026-12-14T10:15:00.000Z",
+            "end": "2026-12-15T13:15:00.000Z"
+          },
+          "meals": [
+            {
+              "name": "Chili Cheese Fries mit Rinderhackfleisch",
+              "notices": ["fs", "ks", "kn", "ba", "ei", "la", "snf"],
+              "components": []
+            },
+            {
+              "name": "Chili-Cheese-Fritten",
+              "notices": ["fs", "ks", "kn", "ei", "la", "snf"],
+              "components": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-15T00:00:00.000Z",
+      "isPast": false,
+      "counters": [
+        {
+          "id": "Menü 1",
+          "displayName": "Menü 1",
+          "description": "Aufgang A",
+          "openingHours": {
+            "start": "1970-01-01T11:30:00.000Z",
+            "end": "1970-01-01T14:15:00.000Z"
+          },
+          "color": { "r": 217, "g": 38, "b": 26 },
+          "feedback": {
+            "start": "2026-12-15T10:30:00.000Z",
+            "end": "2026-12-16T13:15:00.000Z"
+          },
+          "meals": [
+            {
+              "name": "Gemüseschnitzel",
+              "notices": ["we"],
+              "components": [
+                { "name": "Rahmsoße mit Champignons", "notices": ["ao", "la"] },
+                { "name": "Spätzle", "notices": ["ei", "we"] },
+                { "name": "Alternativbeilage", "notices": [] },
+                { "name": "Bunt gemischter Blattsalat", "notices": [] },
+                { "name": "Klare Salatsoße", "notices": ["snf"] },
+                { "name": "Weiße Salatsoße", "notices": ["fs", "la", "snf"] },
+                { "name": "Obst", "notices": [] }
+              ],
+              "prices": { "s": "3,65", "m": "6,70", "g": "9,35" }
+            }
+          ]
+        },
+        {
+          "id": "Menü 2",
+          "displayName": "Menü 2",
+          "description": "Aufgang B",
+          "openingHours": {
+            "start": "1970-01-01T11:30:00.000Z",
+            "end": "1970-01-01T14:15:00.000Z"
+          },
+          "color": { "r": 21, "g": 135, "b": 207 },
+          "feedback": {
+            "start": "2026-12-15T10:30:00.000Z",
+            "end": "2026-12-16T13:15:00.000Z"
+          },
+          "meals": [
+            {
+              "name": "„rein pflanzlich“ Gemüsenudeln mit Tofu",
+              "notices": ["so", "se", "we"],
+              "components": [
+                { "name": "Bunter Zucchinisalat", "notices": ["snf"] },
+                { "name": "Ananas-Kokos Joghurt", "notices": ["gl", "ha"] }
+              ],
+              "prices": { "s": "3,10", "m": "5,60", "g": "7,80" }
+            }
+          ]
+        },
+        {
+          "id": "Wahlessen",
+          "displayName": "Wahlessen",
+          "description": "Aufgang C",
+          "openingHours": {
+            "start": "1970-01-01T11:30:00.000Z",
+            "end": "1970-01-01T13:45:00.000Z"
+          },
+          "color": { "r": 245, "g": 204, "b": 43 },
+          "feedback": {
+            "start": "2026-12-15T10:30:00.000Z",
+            "end": "2026-12-16T12:45:00.000Z"
+          },
+          "meals": [
+            {
+              "name": "Thai Gemüsecurry mit Reis",
+              "notices": ["vn", "kn"],
+              "components": [{ "name": "Jasmin Reis", "notices": [] }],
+              "category": "Vegan"
+            },
+            {
+              "name": "Pizza vegetarisch mit Mozzarella und Oliven und Gemüse",
+              "notices": ["la", "we"],
+              "components": []
+            },
+            {
+              "name": "Salatbuffet",
+              "notices": [],
+              "components": [
+                { "name": "Tomatensalat", "notices": [] },
+                { "name": "Weisskraut", "notices": [] },
+                { "name": "Gurken", "notices": [] },
+                { "name": "Zwiebelringe", "notices": [] },
+                { "name": "Karotten", "notices": [] },
+                { "name": "Gemischter Paprika", "notices": [] },
+                { "name": "Mais", "notices": [] },
+                { "name": "Peperoni", "notices": [] },
+                { "name": "Romasalat", "notices": [] },
+                { "name": "Kopfsalat", "notices": [] },
+                { "name": "Radicchio", "notices": [] },
+                { "name": "Klare Salatsoße", "notices": ["snf"] }
+              ],
+              "prices": { "s": "3,70", "m": "4,90", "g": "5,70" }
+            }
+          ]
+        },
+        {
+          "id": "mensacafe",
+          "displayName": "Mensacafé",
+          "description": "Erdgeschoss",
+          "openingHours": {
+            "start": "1970-01-01T11:15:00.000Z",
+            "end": "1970-01-01T14:15:00.000Z"
+          },
+          "color": { "r": 16, "g": 107, "b": 10 },
+          "feedback": {
+            "start": "2026-12-15T10:15:00.000Z",
+            "end": "2026-12-16T13:15:00.000Z"
+          },
+          "meals": [
+            {
+              "name": "„rein pflanzlich“ Burrito mit Grünkernfüllung",
+              "notices": ["ks", "kn", "ba", "we"],
+              "components": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-16T00:00:00.000Z",
+      "isPast": false,
+      "counters": [
+        {
+          "id": "Menü 1",
+          "displayName": "Menü 1",
+          "description": "Aufgang A",
+          "openingHours": {
+            "start": "1970-01-01T11:30:00.000Z",
+            "end": "1970-01-01T14:15:00.000Z"
+          },
+          "color": { "r": 217, "g": 38, "b": 26 },
+          "feedback": {
+            "start": "2026-12-16T10:30:00.000Z",
+            "end": "2026-12-17T13:15:00.000Z"
+          },
+          "meals": [
+            {
+              "name": "Mini Bifteki vom Rind",
+              "notices": ["azf", "ei", "la"],
+              "components": [
+                {
+                  "name": "Knoblauchsoße",
+                  "notices": ["sm", "kn", "ei", "la", "snf", "we"]
+                },
+                { "name": "Reis", "notices": [] },
+                { "name": "Alternativbeilage", "notices": [] },
+                {
+                  "name": "Bunter Weißkrautsalat",
+                  "notices": ["sm", "ei", "la", "snf", "we"]
+                },
+                { "name": "Grieß-Pudding", "notices": ["la", "we"] }
+              ],
+              "prices": { "s": "3,65", "m": "6,70", "g": "9,35" }
+            }
+          ]
+        },
+        {
+          "id": "Menü 2",
+          "displayName": "Menü 2",
+          "description": "Aufgang B",
+          "openingHours": {
+            "start": "1970-01-01T11:30:00.000Z",
+            "end": "1970-01-01T14:15:00.000Z"
+          },
+          "color": { "r": 21, "g": 135, "b": 207 },
+          "feedback": {
+            "start": "2026-12-16T10:30:00.000Z",
+            "end": "2026-12-17T13:15:00.000Z"
+          },
+          "meals": [
+            {
+              "name": "Pasta„Boccolotti“",
+              "notices": ["we"],
+              "components": [
+                {
+                  "name": "„rein pflanzlich“ Soße „alla romana“",
+                  "notices": ["al", "kn", "sw"]
+                },
+                { "name": "Geriebener Käse", "notices": ["la"] },
+                { "name": "Bunt gemischter Blattsalat", "notices": [] },
+                { "name": "Weiße Salatsoße", "notices": ["fs", "la", "snf"] },
+                { "name": "Klare Salatsoße", "notices": ["snf"] },
+                { "name": "Obst", "notices": [] }
+              ],
+              "prices": { "s": "3,10", "m": "5,60", "g": "7,80" }
+            }
+          ]
+        },
+        {
+          "id": "Wahlessen",
+          "displayName": "Wahlessen",
+          "description": "Aufgang C",
+          "openingHours": {
+            "start": "1970-01-01T11:30:00.000Z",
+            "end": "1970-01-01T13:45:00.000Z"
+          },
+          "color": { "r": 245, "g": 204, "b": 43 },
+          "feedback": {
+            "start": "2026-12-16T10:30:00.000Z",
+            "end": "2026-12-17T12:45:00.000Z"
+          },
+          "meals": [
+            {
+              "name": "Weihnachtsessen 2026",
+              "notices": [],
+              "components": [
+                {
+                  "name": "Bœuf Bourguignon",
+                  "notices": ["su", "al", "kn", "sw", "we"]
+                },
+                { "name": "Semmelknödel", "notices": ["ba", "ei", "we"] }
+              ]
+            },
+            {
+              "name": "Weihnachtsessen 2026",
+              "notices": [],
+              "components": [
+                {
+                  "name": "Rote Bete à la Bourguignon",
+                  "notices": ["su", "al", "kn", "sw", "we"]
+                },
+                { "name": "Semmelknödel", "notices": ["kn", "ba", "we"] }
+              ]
+            },
+            {
+              "name": "Salatbuffet",
+              "notices": [],
+              "components": [
+                { "name": "Tomatensalat", "notices": [] },
+                { "name": "Weisskraut", "notices": [] },
+                { "name": "Gurken", "notices": [] },
+                { "name": "Zwiebelringe", "notices": [] },
+                { "name": "Karotten", "notices": [] },
+                { "name": "Gemischter Paprika", "notices": [] },
+                { "name": "Mais", "notices": [] },
+                { "name": "Peperoni", "notices": [] },
+                { "name": "Lollo Bianco", "notices": [] },
+                { "name": "Eichblattsalat", "notices": [] },
+                { "name": "Radicchio", "notices": [] },
+                { "name": "Klare Salatsoße", "notices": ["snf"] }
+              ],
+              "prices": { "s": "3,70", "m": "4,90", "g": "5,70" }
+            }
+          ]
+        },
+        {
+          "id": "mensacafe",
+          "displayName": "Mensacafé",
+          "description": "Erdgeschoss",
+          "openingHours": {
+            "start": "1970-01-01T11:15:00.000Z",
+            "end": "1970-01-01T14:15:00.000Z"
+          },
+          "color": { "r": 16, "g": 107, "b": 10 },
+          "feedback": {
+            "start": "2026-12-16T10:15:00.000Z",
+            "end": "2026-12-17T13:15:00.000Z"
+          },
+          "meals": [
+            {
+              "name": "Rindfleischfrikadelle",
+              "notices": ["azf", "ei", "we"],
+              "components": [
+                { "name": "Pfefferrahmsoße", "notices": ["la"] },
+                { "name": "Steakhouse Pommes", "notices": [] }
+              ]
+            },
+            {
+              "name": "Knusperfrikadelle",
+              "notices": ["vn", "we"],
+              "components": [
+                { "name": "Pfefferrahmsoße", "notices": ["la"] },
+                { "name": "Steakhouse Pommes", "notices": [] }
+              ],
+              "category": "Vegan"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17T00:00:00.000Z",
+      "isPast": false,
+      "counters": [
+        {
+          "id": "Menü 1",
+          "displayName": "Menü 1",
+          "description": "Aufgang A",
+          "openingHours": {
+            "start": "1970-01-01T11:30:00.000Z",
+            "end": "1970-01-01T14:15:00.000Z"
+          },
+          "color": { "r": 217, "g": 38, "b": 26 },
+          "feedback": {
+            "start": "2026-12-17T10:30:00.000Z",
+            "end": "2026-12-18T13:15:00.000Z"
+          },
+          "meals": [
+            {
+              "name": "Gebackene Hähnchenkeule",
+              "notices": ["gf"],
+              "components": [
+                {
+                  "name": "Chili-Kräuterdip",
+                  "notices": ["so", "la", "snf", "we"]
+                },
+                { "name": "Pommes Frites", "notices": ["ba"] },
+                { "name": "Alternativbeilage", "notices": [] },
+                { "name": "Bunt gemischter Blattsalat", "notices": [] },
+                { "name": "Klare Salatsoße", "notices": ["snf"] },
+                { "name": "Weiße Salatsoße", "notices": ["fs", "la", "snf"] },
+                { "name": "Obst", "notices": [] }
+              ],
+              "prices": { "s": "3,65", "m": "6,70", "g": "9,35" }
+            }
+          ]
+        },
+        {
+          "id": "Menü 2",
+          "displayName": "Menü 2",
+          "description": "Aufgang B",
+          "openingHours": {
+            "start": "1970-01-01T11:30:00.000Z",
+            "end": "1970-01-01T14:15:00.000Z"
+          },
+          "color": { "r": 21, "g": 135, "b": 207 },
+          "feedback": {
+            "start": "2026-12-17T10:30:00.000Z",
+            "end": "2026-12-18T13:15:00.000Z"
+          },
+          "meals": [
+            {
+              "name": "„rein pflanzlich“ Harira-Suppe",
+              "notices": ["sl"],
+              "components": [
+                {
+                  "name": "Körnerbrötchen",
+                  "notices": ["se", "we", "ro", "ge"]
+                },
+                {
+                  "name": "Bunter Rohkostsalat",
+                  "notices": ["fs", "sm", "ei", "la", "snf", "we"]
+                },
+                { "name": "Haselnuss-Nougatquark", "notices": ["la", "has"] }
+              ],
+              "prices": { "s": "3,10", "m": "5,60", "g": "7,80" }
+            }
+          ]
+        },
+        {
+          "id": "Wahlessen",
+          "displayName": "Wahlessen",
+          "description": "Aufgang C",
+          "openingHours": {
+            "start": "1970-01-01T11:30:00.000Z",
+            "end": "1970-01-01T13:45:00.000Z"
+          },
+          "color": { "r": 245, "g": 204, "b": 43 },
+          "feedback": {
+            "start": "2026-12-17T10:30:00.000Z",
+            "end": "2026-12-18T12:45:00.000Z"
+          },
+          "meals": [
+            {
+              "name": "Ägyptischer Nudelauflauf: Macarona Bechamel",
+              "notices": ["la", "we"],
+              "components": []
+            },
+            {
+              "name": "Flammkuchen mit Hähnchenfiletstreifen",
+              "notices": ["gf", "la", "we"],
+              "components": []
+            },
+            {
+              "name": "Flammkuchen mit buntem Gemüse",
+              "notices": ["la", "we"],
+              "components": []
+            },
+            {
+              "name": "Salatbuffet",
+              "notices": [],
+              "components": [
+                { "name": "Tomatensalat", "notices": [] },
+                { "name": "Weisskraut", "notices": [] },
+                { "name": "Gurken", "notices": [] },
+                { "name": "Zwiebelringe", "notices": [] },
+                { "name": "Karotten", "notices": [] },
+                { "name": "Gemischter Paprika", "notices": [] },
+                { "name": "Mais", "notices": [] },
+                { "name": "Peperoni", "notices": [] },
+                { "name": "Chicoree", "notices": [] },
+                { "name": "Lollo Bianco", "notices": [] },
+                { "name": "Radicchio", "notices": [] },
+                { "name": "Klare Salatsoße", "notices": ["snf"] }
+              ],
+              "prices": { "s": "3,70", "m": "4,90", "g": "5,70" }
+            }
+          ]
+        },
+        {
+          "id": "mensacafe",
+          "displayName": "Mensacafé",
+          "description": "Erdgeschoss",
+          "openingHours": {
+            "start": "1970-01-01T11:15:00.000Z",
+            "end": "1970-01-01T14:15:00.000Z"
+          },
+          "color": { "r": 16, "g": 107, "b": 10 },
+          "feedback": {
+            "start": "2026-12-17T10:15:00.000Z",
+            "end": "2026-12-18T13:15:00.000Z"
+          },
+          "meals": [
+            {
+              "name": "„rein pflanzlich“ Zucchinigemüse mit Linsen, Rucola auf Penne Rigate (biologischer Anbau)",
+              "notices": ["we"],
+              "components": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-18T00:00:00.000Z",
+      "isPast": false,
+      "counters": [
+        {
+          "id": "Menü 1",
+          "displayName": "Menü 1",
+          "description": "Aufgang A",
+          "openingHours": {
+            "start": "1970-01-01T11:30:00.000Z",
+            "end": "1970-01-01T14:00:00.000Z"
+          },
+          "color": { "r": 217, "g": 38, "b": 26 },
+          "feedback": {
+            "start": "2026-12-18T10:30:00.000Z",
+            "end": "2026-12-19T13:00:00.000Z"
+          },
+          "meals": [
+            {
+              "name": "Paniertes Schnitzel vom Schwein",
+              "notices": ["swf", "we"],
+              "components": [
+                {
+                  "name": "Jägersoße",
+                  "notices": ["ks", "ao", "swf", "al", "la", "sw"]
+                },
+                { "name": "Pommes Frites", "notices": ["ba"] },
+                {
+                  "name": "Krautsalat",
+                  "notices": ["fs", "sm", "ei", "la", "snf", "we"]
+                },
+                { "name": "Schoko-Bananen-Quark", "notices": ["so", "la"] }
+              ],
+              "prices": { "s": "3,65", "m": "6,70", "g": "9,35" }
+            }
+          ]
+        },
+        {
+          "id": "Menü 2",
+          "displayName": "Menü 2",
+          "description": "Aufgang B",
+          "openingHours": {
+            "start": "1970-01-01T11:30:00.000Z",
+            "end": "1970-01-01T14:00:00.000Z"
+          },
+          "color": { "r": 21, "g": 135, "b": 207 },
+          "feedback": {
+            "start": "2026-12-18T10:30:00.000Z",
+            "end": "2026-12-19T13:00:00.000Z"
+          },
+          "meals": [
+            {
+              "name": "Mac&Cheese",
+              "notices": ["fs", "ks", "kn", "ei", "la", "snf", "we"],
+              "components": [
+                { "name": "Bunt gemischter Blattsalat", "notices": [] },
+                { "name": "Weiße Salatsoße", "notices": ["fs", "la", "snf"] },
+                { "name": "Klare Salatsoße", "notices": ["snf"] },
+                { "name": "Obst", "notices": [] }
+              ],
+              "prices": { "s": "3,10", "m": "5,60", "g": "7,80" }
+            }
+          ]
+        },
+        {
+          "id": "Wahlessen",
+          "displayName": "Wahlessen",
+          "description": "Aufgang C",
+          "openingHours": {
+            "start": "1970-01-01T11:30:00.000Z",
+            "end": "1970-01-01T13:45:00.000Z"
+          },
+          "color": { "r": 245, "g": 204, "b": 43 },
+          "feedback": {
+            "start": "2026-12-18T10:30:00.000Z",
+            "end": "2026-12-19T12:45:00.000Z"
+          },
+          "meals": [
+            {
+              "name": "Cheesburger Bowl",
+              "notices": ["fs", "ks", "sm", "la", "se", "we"],
+              "components": [
+                { "name": "Pommes Wedges", "notices": ["we"] },
+                { "name": "Ketchup", "notices": [] },
+                { "name": "Mayonnaise", "notices": ["sm", "ei", "snf", "we"] }
+              ]
+            },
+            {
+              "name": "„rein pflanzlich“ Kräuter-Gnocchi-Pfanne mit Broccoli und Pilzen",
+              "notices": ["kn", "we"],
+              "components": []
+            },
+            {
+              "name": "Salatbuffet",
+              "notices": [],
+              "components": [
+                { "name": "Tomatensalat", "notices": [] },
+                { "name": "Weisskraut", "notices": [] },
+                { "name": "Gurken", "notices": [] },
+                { "name": "Zwiebelringe", "notices": [] },
+                { "name": "Karotten", "notices": [] },
+                { "name": "Gemischter Paprika", "notices": [] },
+                { "name": "Mais", "notices": [] },
+                { "name": "Peperoni", "notices": [] },
+                { "name": "Kopfsalat", "notices": [] },
+                { "name": "Endiviensalat", "notices": [] },
+                { "name": "Radicchio", "notices": [] },
+                { "name": "Klare Salatsoße", "notices": ["snf"] }
+              ],
+              "prices": { "s": "3,70", "m": "4,90", "g": "5,70" }
+            }
+          ]
+        },
+        {
+          "id": "mensacafe",
+          "displayName": "Mensacafé",
+          "description": "Erdgeschoss",
+          "openingHours": {
+            "start": "1970-01-01T11:15:00.000Z",
+            "end": "1970-01-01T14:00:00.000Z"
+          },
+          "color": { "r": 16, "g": 107, "b": 10 },
+          "feedback": {
+            "start": "2026-12-18T10:15:00.000Z",
+            "end": "2026-12-19T13:00:00.000Z"
+          },
+          "meals": [
+            {
+              "name": "Brasilianischer Bohneneintopf Feijoada",
+              "notices": ["ks", "ao", "gv", "swf", "kn", "so", "sl", "snf"],
+              "components": [{ "name": "Brötchen", "notices": ["la", "we"] }]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

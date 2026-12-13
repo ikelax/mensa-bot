@@ -1,2 +1,8 @@
-[type.json.extend-words]
-ba = "ba"
+[files]
+# Recorded Mensaar responses: their spelling is Mensaar's.
+extend-exclude = ["tests/fixtures/"]
+
+# German words in the bot's texts.
+[default.extend-words]
+ist = "ist"
+oder = "oder"
