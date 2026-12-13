@@ -14,4 +14,6 @@ In a private chat, the user chooses a day with `Menü`. Terms like "available da
   [meal plan message](meal-plan-message.md) for that day. Opening hours don't matter here.
 - **Given** the user has chosen a day, **when** the bot has replied, **then** the menu message
   stays, so the user can choose again.
-- **Given** a callback query, **when** the bot receives it, **then** it answers it.
+- **Given** a callback query, **when** the bot receives it, **then** it answers it
+  (`answerCallbackQuery`), so Telegram stops showing a loading indicator on the button
+  ([Bot API, CallbackQuery](https://core.telegram.org/bots/api#callbackquery)).
