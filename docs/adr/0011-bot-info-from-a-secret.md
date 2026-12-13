@@ -7,7 +7,6 @@
   [guide for Cloudflare Workers](https://grammy.dev/hosting/cloudflare-workers-nodejs).
 - `BOT_INFO` is listed in `secrets.required` in `wrangler.jsonc` and set in `.dev.vars` and
   `.prod.vars` like the other secrets. It is fetched once by hand with `getMe` (README, "Bots").
-- This replaces the cache of `getMe`'s result per token in [ADR 0001](0001-cloudflare-workers.md).
 
 ## Why
 

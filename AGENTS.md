@@ -172,8 +172,7 @@ The bot is small; keep the code small too.
 - Acceptance criteria are written as Given/When/Then.
 - Architecture, dependency and tooling decisions are recorded as ADRs in
   `docs/adr/NNNN-short-title.md`, at most one page, with the sections Decision, Why, What changes,
-  Risks and Open questions. ADRs before 0009 use Context, Decision and Consequences.
-  Accepted ADRs are never edited; supersede them with a new one.
+  Risks and Open questions. Accepted ADRs are never edited; supersede them with a new one.
 - Delete outdated docs instead of keeping them: they mislead future agents. ADRs are not deleted
   but superseded.
 - An ADR counts as accepted once it is merged into `main`. Before that, it is only a proposal:
