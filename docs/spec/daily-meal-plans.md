@@ -6,7 +6,8 @@ stored as described in [SPEC.md](../SPEC.md#data).
 ## Schedule
 
 Two Cron Triggers run from Monday to Friday: at 06:00 UTC for summer time and at 07:00 UTC for
-winter time, 08:00 in Germany each.
+winter time, 08:00 in Germany each. On Saturday and Sunday, no trigger runs, so nothing is sent,
+even if a canteen has a meal plan.
 
 ## Acceptance criteria
 
