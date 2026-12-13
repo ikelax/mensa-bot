@@ -36,8 +36,7 @@ jobs:
       - name: Dry run
         run: npm run deploy:dry-run
 
-  # A separate job because it is slow (a full run takes about 12 minutes), so it runs in
-  # parallel with `checks`.
+  # A separate job because it is slow, so it runs in parallel with `checks`.
   mutation:
     name: Mutation testing
     runs-on: ubuntu-latest
