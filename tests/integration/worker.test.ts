@@ -1,5 +1,5 @@
 import type { Message } from "grammy/types";
-import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import { afterEach, expect, it, vi } from "vitest";
 
 import { CRONS, REGISTER_MESSAGES } from "../../src/core.ts";
 import worker from "../../src/index.ts";
@@ -35,14 +35,10 @@ function telegram(): Response {
 const fetchMock = mensaarFetch(MENSAAR, telegram);
 vi.stubGlobal("fetch", fetchMock);
 
-beforeEach(() => {
-  fetchMock.mockClear();
-  ctx.waitUntil.mockClear();
-  chats.data.clear();
-});
-
 afterEach(() => {
   fetchMock.mockReset();
+  ctx.waitUntil.mockClear();
+  chats.data.clear();
   vi.restoreAllMocks();
   vi.useRealTimers();
 });
@@ -61,12 +57,16 @@ function update(
   });
 }
 
-/** Names of the called Bot API methods. */
-function methods(): string[] {
+/** URLs of the Bot API calls. */
+function telegramUrls(): string[] {
   return fetchMock.mock.calls
     .map(([url]) => url)
-    .filter((url) => url.startsWith("https://api.telegram.org/"))
-    .map((url) => url.split("/").at(-1) ?? "");
+    .filter((url) => url.startsWith("https://api.telegram.org/"));
+}
+
+/** Names of the called Bot API methods. */
+function methods(): string[] {
+  return telegramUrls().map((url) => url.split("/").at(-1) ?? "");
 }
 
 it("rejects requests without the correct secret token", async () => {
@@ -90,11 +90,7 @@ it("uses changed bindings in the same isolate", async () => {
   const changed = { ...env, BOT_TOKEN: "new-token", WEBHOOK_SECRET: "new" };
   expect((await worker.fetch(update("secret"), changed, ctx)).status).toBe(401);
   expect((await worker.fetch(update("new"), changed, ctx)).status).toBe(200);
-  expect(
-    fetchMock.mock.calls
-      .map(([url]) => url)
-      .filter((url) => url.startsWith("https://api.telegram.org/")),
-  ).toEqual([
+  expect(telegramUrls()).toEqual([
     "https://api.telegram.org/bottest-token/sendRichMessage",
     "https://api.telegram.org/botnew-token/sendRichMessage",
   ]);
@@ -122,7 +118,7 @@ it("logs the error and answers 200 when Telegram does not answer in time", async
   );
 });
 
-it("logs it and answers 200 when handling the update takes longer than the webhook", async () => {
+it("answers 200, logs it and keeps handling the update when it takes longer than the webhook", async () => {
   vi.useFakeTimers();
   // KV answers only after grammY's webhook has timed out (after 10 s).
   class SlowKV extends MemoryKV {
@@ -141,7 +137,7 @@ it("logs it and answers 200 when handling the update takes longer than the webho
   await vi.advanceTimersByTimeAsync(10_000);
   expect((await response).status).toBe(200);
   expect(log).toHaveBeenCalledExactlyOnceWith(
-    "could not handle update within the webhook's 10 s",
+    "handling the update takes longer than the webhook's 10 s; answered 200 and still handling it",
   );
   // The Worker keeps running until the update is handled, once: Telegram does not resend it.
   expect(ctx.waitUntil).toHaveBeenCalledOnce();

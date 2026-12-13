@@ -35,7 +35,9 @@ export default {
       // If handling takes longer anyway (e.g. a slow KV), grammY answers 200 instead of an
       // error, so Telegram does not resend the update.
       onTimeout: () => {
-        console.error("could not handle update within the webhook's 10 s");
+        console.error(
+          "handling the update takes longer than the webhook's 10 s; answered 200 and still handling it",
+        );
       },
     });
     return handleWebhook(request);
