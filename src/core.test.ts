@@ -78,7 +78,7 @@ describe("parseDays", () => {
     ]);
   });
 
-  it("leaves out the info counter and fills in missing prices and opening hours", () => {
+  it("leaves out the info counter and fills in missing student prices and opening hours", () => {
     const result = parseDays({
       days: [
         day("2026-12-07", [
@@ -133,7 +133,10 @@ describe("parseDays", () => {
     ["no object", []],
     ["no days", {}],
     ["a day that is no object", { days: [null] }],
-    ["a date without a day", { days: [{ date: "07.12.2026", counters: [] }] }],
+    [
+      "a date that is no timestamp",
+      { days: [{ date: "07.12.2026", counters: [] }] },
+    ],
     [
       "a meal without a name",
       { days: [day("2026-12-07", [counter({ meals: [{ components: [] }] })])] },
